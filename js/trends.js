@@ -248,9 +248,65 @@ export function loadCustomTrends() {
   }
 }
 
+export const STORAGE_LIVE_TRENDS = 'ai_ad_studio_th_live_trends_v1';
+export const STORAGE_LIVE_TRENDS_META = 'ai_ad_studio_th_live_trends_meta_v1';
+
+export function loadLiveTrends() {
+  try {
+    const raw = localStorage.getItem(STORAGE_LIVE_TRENDS);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function loadLiveTrendsMeta() {
+  try {
+    const raw = localStorage.getItem(STORAGE_LIVE_TRENDS_META);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLiveTrends(products, meta = {}) {
+  try {
+    localStorage.setItem(STORAGE_LIVE_TRENDS, JSON.stringify((products || []).slice(0, 30)));
+    localStorage.setItem(
+      STORAGE_LIVE_TRENDS_META,
+      JSON.stringify({
+        fetchedAt: meta.fetchedAt || new Date().toISOString(),
+        modelLabel: meta.modelLabel || 'Gemini Search',
+        sources: Array.isArray(meta.sources) ? meta.sources : []
+      })
+    );
+  } catch {
+    /* ignore */
+  }
+}
+
 export function saveCustomTrend(item) {
   const list = loadCustomTrends();
-  const next = [{ id: `custom_${Date.now()}`, isCustom: true, ...item }, ...list].slice(0, 40);
+  const next = [{ id: `custom_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`, isCustom: true, ...item }, ...list].slice(0, 60);
+  try {
+    localStorage.setItem(STORAGE_CUSTOM_TRENDS, JSON.stringify(next));
+  } catch {
+    /* ignore */
+  }
+  return next;
+}
+
+export function saveImportedTrends(items) {
+  if (!Array.isArray(items) || !items.length) return loadCustomTrends();
+  const existing = loadCustomTrends();
+  const stamped = items.map((it, idx) => ({
+    id: `imp_${Date.now()}_${idx}`,
+    isCustom: true,
+    isImported: true,
+    ...it
+  }));
+  const next = [...stamped, ...existing].slice(0, 60);
   try {
     localStorage.setItem(STORAGE_CUSTOM_TRENDS, JSON.stringify(next));
   } catch {
@@ -260,17 +316,116 @@ export function saveCustomTrend(item) {
 }
 
 export function deleteCustomTrend(id) {
-  const next = loadCustomTrends().filter((x) => x.id !== id);
+  const nextCustom = loadCustomTrends().filter((x) => x.id !== id);
+  const nextLive = loadLiveTrends().filter((x) => x.id !== id);
   try {
-    localStorage.setItem(STORAGE_CUSTOM_TRENDS, JSON.stringify(next));
+    localStorage.setItem(STORAGE_CUSTOM_TRENDS, JSON.stringify(nextCustom));
+    localStorage.setItem(STORAGE_LIVE_TRENDS, JSON.stringify(nextLive));
   } catch {
     /* ignore */
   }
-  return next;
+  return nextCustom;
 }
 
-export function getAllTrendingProducts() {
-  return [...loadCustomTrends(), ...DEFAULT_TRENDING_PRODUCTS];
+export function getAllTrendingProducts({ realOnly = false } = {}) {
+  const realItems = [...loadLiveTrends(), ...loadCustomTrends()];
+  if (realOnly) return realItems;
+  return [...realItems, ...DEFAULT_TRENDING_PRODUCTS];
+}
+
+function splitCsvLine(line) {
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i += 1;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      out.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function parseNumberLoose(val, fallback = 0) {
+  const str = String(val || '').replace(/[,฿%\s]/g, '').toLowerCase();
+  if (!str) return fallback;
+  if (str.endsWith('k')) return Math.round(parseFloat(str) * 1000) || fallback;
+  if (str.endsWith('m')) return Math.round(parseFloat(str) * 1000000) || fallback;
+  const n = parseFloat(str.replace(/[^\d.]/g, ''));
+  return Number.isFinite(n) ? Math.round(n) : fallback;
+}
+
+export function parseCsvTrends(csvText) {
+  const lines = String(csvText || '')
+    .replace(/^\uFEFF/, '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+  if (lines.length < 2) return [];
+
+  const headers = splitCsvLine(lines[0]).map((h) => h.toLowerCase());
+  const findCol = (patterns) => headers.findIndex((h) => patterns.some((p) => h.includes(p)));
+
+  const nameIdx = findCol(['name', 'title', 'product', 'สินค้า', 'ชื่อ']);
+  const priceIdx = findCol(['price', 'ราคา']);
+  const salesIdx = findCol(['sales', 'sold', 'order', 'ยอดขาย', 'ขายแล้ว']);
+  const commIdx = findCol(['comm', 'rate', 'คอม']);
+  const urlIdx = findCol(['url', 'link', 'ลิงก์']);
+  const imgIdx = findCol(['image', 'img', 'thumb', 'รูป']);
+  const platIdx = findCol(['platform', 'shop', 'แพลตฟอร์ม', 'ช่องทาง']);
+
+  if (nameIdx === -1) return [];
+
+  const items = [];
+  for (let r = 1; r < lines.length && items.length < 40; r += 1) {
+    const cols = splitCsvLine(lines[r]);
+    const name = (cols[nameIdx] || '').trim();
+    if (!name) continue;
+    const price = priceIdx >= 0 ? parseNumberLoose(cols[priceIdx], 199) : 199;
+    const sales = salesIdx >= 0 ? parseNumberLoose(cols[salesIdx], 600) : 600;
+    const commissionPct = commIdx >= 0 ? Math.min(80, Math.max(1, parseNumberLoose(cols[commIdx], 15))) : 15;
+    const url = urlIdx >= 0 ? (cols[urlIdx] || '').trim() : '';
+    const imageUrl = imgIdx >= 0 ? (cols[imgIdx] || '').trim() : '';
+    const rawPlat = platIdx >= 0 ? (cols[platIdx] || '').toLowerCase() : url.toLowerCase();
+    const platform = rawPlat.includes('shopee')
+      ? 'Shopee'
+      : rawPlat.includes('lazada')
+      ? 'Lazada'
+      : 'TikTok Shop';
+
+    items.push({
+      name,
+      category: 'beauty',
+      categoryLabel: 'นำเข้าจาก CSV',
+      platform,
+      price: Math.max(1, price),
+      priceText: `ราคา ฿${Math.max(1, price).toLocaleString('th-TH')}`,
+      commissionPct,
+      sales,
+      growth7d: 110,
+      viralScore: sales >= 5000 ? 96 : sales >= 1000 ? 92 : 88,
+      emoji: '📥',
+      imageUrl: /^https?:\/\//i.test(imageUrl) ? imageUrl : '',
+      benefits: `${name} สินค้าขายดีจริงจากรายการนำเข้า (ยอดขาย ${sales.toLocaleString('th-TH')} ชิ้น)`,
+      audience: 'กลุ่มลูกค้าออนไลน์สายช้อปในไทย',
+      appearance: name,
+      hookIdea: `ตัวนี้กำลังขายดีมาก ยอดขายทะลุ ${sales.toLocaleString('th-TH')} ชิ้นแล้ว!`,
+      recommendedStyle: 'fast-hands-on',
+      url
+    });
+  }
+  return items;
 }
 
 export function calcCommissionBaht(price, pct) {

@@ -6038,6 +6038,205 @@ html[data-theme="light"] .trend-hook-box {
   }
 }
 
+/* ==========================================================================
+   Live Real-Data Trends Controls & CSV / Bulk URL Importer
+   ========================================================================== */
+
+.trends-live-bar {
+  padding: 14px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(25, 34, 56, 0.9), rgba(16, 36, 38, 0.88));
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+html[data-theme="light"] .trends-live-bar {
+  background: linear-gradient(135deg, #ffffff 0%, #eff6ff 55%, #ecfdf5 100%);
+  border-color: rgba(5, 150, 105, 0.26);
+}
+
+.trends-live-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  flex: 1 1 260px;
+}
+
+.trends-live-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.trends-live-pill.is-live {
+  color: var(--accent-mint);
+}
+
+.trends-live-sources {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.trends-live-sources a {
+  color: var(--accent-blue);
+  text-decoration: none;
+}
+
+.trends-live-sources a:hover {
+  text-decoration: underline;
+}
+
+.trends-live-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.trends-live-fetch-btn {
+  padding: 8px 15px;
+  font-size: 0.8rem;
+}
+
+.trends-real-only-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  white-space: nowrap;
+}
+
+.trends-import-drawer {
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--bg-card);
+  border: 1px solid rgba(96, 165, 250, 0.34);
+  box-shadow: var(--shadow-card);
+}
+
+.trends-import-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.trends-import-box {
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--bg-well);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.trends-import-box strong {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.trends-import-box small {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.trends-csv-upload-btn {
+  align-self: flex-start;
+  cursor: pointer;
+}
+
+.trend-card.is-live-card {
+  border-color: rgba(52, 211, 153, 0.36);
+}
+
+.trend-source-badge {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.trend-source-badge.live {
+  background: rgba(52, 211, 153, 0.16);
+  color: #6ee7b7;
+  border: 1px solid rgba(52, 211, 153, 0.36);
+}
+
+.trend-source-badge.imported {
+  background: rgba(96, 165, 250, 0.16);
+  color: #93c5fd;
+  border: 1px solid rgba(96, 165, 250, 0.36);
+}
+
+html[data-theme="light"] .trend-source-badge.live {
+  background: rgba(5, 150, 105, 0.12);
+  color: #065f46;
+}
+
+html[data-theme="light"] .trend-source-badge.imported {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.trend-real-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-well);
+}
+
+.trend-title-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.trend-ext-link {
+  font-size: 0.7rem;
+  color: var(--accent-blue);
+  text-decoration: none;
+  align-self: flex-start;
+}
+
+.trend-ext-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .trends-import-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .trends-live-actions {
+    width: 100%;
+  }
+
+  .trends-live-fetch-btn {
+    width: 100%;
+  }
+}
+
+
 
 
 

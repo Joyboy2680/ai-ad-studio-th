@@ -438,6 +438,68 @@
 
           <!-- Affiliate Winning Products Trends Radar (#trends) -->
           <section id="trendsRadarPanel" class="trends-radar-panel hidden" aria-label="เรดาร์สินค้าขายดีติดเทรนด์ Affiliate">
+            <!-- Live Real-Data Control Bar -->
+            <div class="trends-live-bar">
+              <div class="trends-live-info">
+                <span id="trendsLiveStatusBadge" class="trends-live-pill">
+                  📦 โหมดพร้อมใช้ • กดดึงข้อมูลสดหรือนำเข้าลิงก์จริงได้ทันที
+                </span>
+                <div id="trendsLiveSources" class="trends-live-sources hidden"></div>
+              </div>
+              <div class="trends-live-actions">
+                <button
+                  type="button"
+                  id="fetchLiveTrendsBtn"
+                  class="btn-quickstart-primary trends-live-fetch-btn"
+                  title="ใช้ Gemini + Google Search ค้นหาสินค้าจริงที่กำลังขายดีในไทยตอนนี้"
+                >
+                  🔄 ดึงสินค้าติดเทรนด์จริง (AI Search)
+                </button>
+                <button
+                  type="button"
+                  id="toggleImportTrendsBtn"
+                  class="btn-secondary-sm"
+                  title="นำเข้าไฟล์ .CSV จาก Shopee / TikTok Affiliate หรือวางลิงก์สินค้าจริงหลายลิงก์"
+                >
+                  📥 นำเข้า CSV / ลิงก์จริง
+                </button>
+                <label class="trends-real-only-toggle" title="แสดงเฉพาะสินค้าที่ดึงสดจาก Google Search หรือที่นำเข้า/เพิ่มเอง">
+                  <input type="checkbox" id="trendsRealOnlyToggle" />
+                  <span>เฉพาะข้อมูลจริง</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Collapsible Real CSV / Bulk URL Importer Drawer -->
+            <div id="trendsImportDrawer" class="trends-import-drawer hidden">
+              <div class="trends-import-grid">
+                <div class="trends-import-box">
+                  <strong>📄 นำเข้าจากไฟล์ CSV (Shopee / TikTok / Lazada / Affibuild)</strong>
+                  <small>รองรับคอลัมน์ Name/ชื่อสินค้า, Price/ราคา, Sales/ยอดขาย, Commission/คอม, URL/ลิงก์</small>
+                  <label class="btn-secondary-sm trends-csv-upload-btn">
+                    📂 เลือกไฟล์ .CSV จากเครื่อง
+                    <input type="file" id="trendsCsvFileInput" accept=".csv,text/csv" class="hidden" />
+                  </label>
+                </div>
+                <div class="trends-import-box">
+                  <strong>🔗 วางลิงก์สินค้าจริงหลายรายการ (บรรทัดละ 1 ลิงก์)</strong>
+                  <small>ระบบจะดึงชื่อสินค้าและรูปภาพจริงจากแต่ละลิงก์ให้อัตโนมัติ (สูงสุด 8 ลิงก์/ครั้ง)</small>
+                  <textarea
+                    id="trendsBulkUrlsInput"
+                    class="field-textarea"
+                    rows="3"
+                    placeholder="https://shopee.co.th/...&#10;https://shop.tiktok.com/..."
+                  ></textarea>
+                  <div class="trends-add-actions">
+                    <button type="button" id="trendsFetchBulkUrlsBtn" class="btn-quickstart-primary">
+                      ⚡ ดึงข้อมูลจริงจากลิงก์ทั้งหมด
+                    </button>
+                    <button type="button" id="closeImportTrendsBtn" class="btn-secondary-sm">ปิด</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
             <!-- Top KPI Summary Strip -->
             <div class="trends-kpi-grid">
               <div class="trends-kpi-card">

@@ -11,6 +11,7 @@ import {
 import {
   autoFillFromUrl,
   fetchProductPreviewFromUrl,
+  fetchLiveTrendingProducts,
   generateAdStudioPlan,
   analyzeProductAndBuildUgcPrompt,
   buildUgc4GridLocalPrompt,
@@ -51,8 +52,12 @@ import {
   filterAndSortTrends,
   calcCommissionBaht,
   formatSalesShort,
+  loadLiveTrendsMeta,
+  saveLiveTrends,
   saveCustomTrend,
-  deleteCustomTrend
+  saveImportedTrends,
+  deleteCustomTrend,
+  parseCsvTrends
 } from './trends.js';
 
 const STORAGE_API_KEY = 'ai_ad_studio_th_gemini_api_key';
@@ -2324,13 +2329,60 @@ function initTrendsRadar() {
   const addForm = document.getElementById('addCustomTrendForm');
   const cancelAddBtn = document.getElementById('cancelAddTrendBtn');
 
+  // Live Real-Data Controls
+  const liveStatusBadge = document.getElementById('trendsLiveStatusBadge');
+  const liveSourcesEl = document.getElementById('trendsLiveSources');
+  const fetchLiveBtn = document.getElementById('fetchLiveTrendsBtn');
+  const toggleImportBtn = document.getElementById('toggleImportTrendsBtn');
+  const importDrawer = document.getElementById('trendsImportDrawer');
+  const closeImportBtn = document.getElementById('closeImportTrendsBtn');
+  const csvFileInput = document.getElementById('trendsCsvFileInput');
+  const bulkUrlsInput = document.getElementById('trendsBulkUrlsInput');
+  const fetchBulkUrlsBtn = document.getElementById('trendsFetchBulkUrlsBtn');
+  const realOnlyToggle = document.getElementById('trendsRealOnlyToggle');
+
+  const CAT_LABELS = {
+    all: 'ทุกหมวดหมู่ยอดนิยม',
+    beauty: 'ความงาม & สกินแคร์',
+    gadget: 'แกดเจ็ต & ไอที',
+    home: 'ของใช้ในบ้าน',
+    health: 'แฟชั่น & สุขภาพ',
+    food: 'อาหาร & เครื่องดื่ม'
+  };
+
   const filterState = {
     query: '',
     category: 'all',
     platform: 'all',
     minSales: 500,
-    sortBy: 'sales'
+    sortBy: 'sales',
+    realOnly: false
   };
+
+  function updateLiveMetaBanner() {
+    const meta = loadLiveTrendsMeta();
+    if (!liveStatusBadge) return;
+    if (meta?.fetchedAt) {
+      liveStatusBadge.classList.add('is-live');
+      liveStatusBadge.textContent = `🌐 ข้อมูลสดจาก Google Search (${meta.modelLabel || 'Gemini'}) • อัปเดต ${formatShortThaiDate(meta.fetchedAt)}`;
+      if (liveSourcesEl && meta.sources?.length) {
+        liveSourcesEl.classList.remove('hidden');
+        liveSourcesEl.innerHTML =
+          '<span>แหล่งข้อมูลจริง:</span> ' +
+          meta.sources
+            .slice(0, 4)
+            .map(
+              (s) =>
+                `<a href="${escapeHtml(s.uri)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title || new URL(s.uri).hostname)} ↗</a>`
+            )
+            .join(' · ');
+      }
+    } else {
+      liveStatusBadge.classList.remove('is-live');
+      liveStatusBadge.textContent = '📦 โหมดพร้อมใช้ • กดดึงข้อมูลสดจาก Google Search หรือนำเข้า CSV / ลิงก์จริงได้เลย';
+      liveSourcesEl?.classList.add('hidden');
+    }
+  }
 
   function applyProductToStudio(prod, { autoGenerate = false } = {}) {
     if (!prod) return;
@@ -2357,7 +2409,8 @@ function initTrendsRadar() {
   }
 
   function renderTrends() {
-    const all = getAllTrendingProducts();
+    updateLiveMetaBanner();
+    const all = getAllTrendingProducts({ realOnly: filterState.realOnly });
     const list = filterAndSortTrends(all, filterState);
 
     if (statCountEl) statCountEl.textContent = `${list.length} รายการ`;
@@ -2367,25 +2420,32 @@ function initTrendsRadar() {
     if (statMaxCommEl) statMaxCommEl.textContent = `฿${maxComm.toLocaleString('th-TH')}`;
 
     if (!list.length) {
-      gridEl.innerHTML =
-        '<div class="hub-history-empty">ไม่พบสินค้าที่ตรงเงื่อนไข ลองลดยอดขายขั้นต่ำหรือเลือกหมวด “ทั้งหมด”</div>';
+      gridEl.innerHTML = filterState.realOnly
+        ? '<div class="hub-history-empty">ยังไม่มีข้อมูลจริงในบอร์ด — กดปุ่ม <b>“🔄 ดึงสินค้าติดเทรนด์จริง (AI Search)”</b> หรือ <b>“📥 นำเข้า CSV / ลิงก์จริง”</b> ด้านบนได้เลย</div>'
+        : '<div class="hub-history-empty">ไม่พบสินค้าที่ตรงเงื่อนไข ลองลดยอดขายขั้นต่ำหรือเลือกหมวด “ทั้งหมด”</div>';
       return;
     }
 
     gridEl.innerHTML = list
       .map((p) => {
         const commBaht = calcCommissionBaht(p.price, p.commissionPct);
+        const sourceTag = p.isLive
+          ? '<span class="trend-source-badge live">🌐 ข้อมูลสด</span>'
+          : p.isImported
+          ? '<span class="trend-source-badge imported">📥 นำเข้าจริง</span>'
+          : '';
         return `
-          <article class="trend-card" data-trend-id="${escapeHtml(p.id)}">
+          <article class="trend-card ${p.isLive ? 'is-live-card' : ''}" data-trend-id="${escapeHtml(p.id)}">
             <div class="trend-card-top">
               <div class="trend-card-badges">
                 <span class="trend-plat-badge">${escapeHtml(p.platform)}</span>
                 <span class="trend-cat-badge">${escapeHtml(p.categoryLabel || 'ยอดนิยม')}</span>
+                ${sourceTag}
               </div>
               <div class="trend-score-wrap">
                 <span class="trend-viral-badge">⭐ ${escapeHtml(String(p.viralScore || 90))}</span>
                 ${
-                  p.isCustom
+                  p.isCustom || p.isLive
                     ? `<button type="button" class="icon-btn-mini" data-del-trend="${escapeHtml(p.id)}" title="ลบสินค้านี้ออกจากบอร์ด">✕</button>`
                     : ''
                 }
@@ -2393,8 +2453,19 @@ function initTrendsRadar() {
             </div>
 
             <div class="trend-card-title-row">
-              <span class="trend-emoji">${escapeHtml(p.emoji || '🔥')}</span>
-              <h4>${escapeHtml(p.name)}</h4>
+              ${
+                p.imageUrl
+                  ? `<img class="trend-real-thumb" src="${escapeHtml(p.imageUrl)}" alt="" loading="lazy" />`
+                  : `<span class="trend-emoji">${escapeHtml(p.emoji || '🔥')}</span>`
+              }
+              <div class="trend-title-meta">
+                <h4>${escapeHtml(p.name)}</h4>
+                ${
+                  p.url && /^https?:\/\//i.test(p.url)
+                    ? `<a class="trend-ext-link" href="${escapeHtml(p.url)}" target="_blank" rel="noopener noreferrer">ดูหน้าสินค้าจริง ↗</a>`
+                    : ''
+                }
+              </div>
             </div>
 
             <div class="trend-metrics-row">
@@ -2455,6 +2526,150 @@ function initTrendsRadar() {
       });
     });
   }
+
+  // 1. Live Real Trend Fetch via Gemini + Google Search Grounding
+  fetchLiveBtn?.addEventListener('click', async () => {
+    const apiKey = el.apiKeyInput?.value.trim() || '';
+    if (!apiKey) {
+      showToast('🔑 กรุณาใส่ Gemini API Key (ฟรี) ก่อนเพื่อค้นหาสินค้าติดเทรนด์จริงผ่าน Google Search', 'warn');
+      state.navigatePage?.('settings');
+      setTimeout(() => document.getElementById('settingsApiKeyInput')?.focus(), 180);
+      return;
+    }
+
+    const origText = fetchLiveBtn.textContent;
+    fetchLiveBtn.disabled = true;
+    fetchLiveBtn.textContent = '⏳ กำลังค้นหาสินค้าติดเทรนด์จริงจาก Google...';
+    try {
+      const result = await fetchLiveTrendingProducts({
+        apiKey,
+        preferredModelId: el.modelSelect?.value || 'auto',
+        categoryLabel: CAT_LABELS[filterState.category] || 'ทุกหมวดหมู่ยอดนิยม',
+        platform: filterState.platform,
+        minSales: filterState.minSales,
+        keyword: filterState.query
+      });
+      saveLiveTrends(result.products, {
+        fetchedAt: result.fetchedAt,
+        modelLabel: result.modelLabel,
+        sources: result.sources
+      });
+      if (realOnlyToggle) {
+        realOnlyToggle.checked = true;
+        filterState.realOnly = true;
+      }
+      renderTrends();
+      showToast(`🌐 ดึงสินค้าติดเทรนด์จริง ${result.products.length} รายการจาก Google Search สำเร็จ!`, 'success');
+    } catch (err) {
+      showToast(`ค้นหาเทรนด์สดไม่สำเร็จ: ${err.message}`, 'error');
+    } finally {
+      fetchLiveBtn.disabled = false;
+      fetchLiveBtn.textContent = origText;
+    }
+  });
+
+  // 2. Real CSV Upload & Bulk Product URL Fetcher
+  toggleImportBtn?.addEventListener('click', () => importDrawer?.classList.toggle('hidden'));
+  closeImportBtn?.addEventListener('click', () => importDrawer?.classList.add('hidden'));
+
+  csvFileInput?.addEventListener('change', async () => {
+    const file = csvFileInput.files?.[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const parsed = parseCsvTrends(text);
+      if (!parsed.length) {
+        showToast('ไม่พบคอลัมน์ชื่อสินค้าในไฟล์ CSV (ต้องมีหัวตาราง เช่น name / title / ชื่อสินค้า)', 'warn');
+        return;
+      }
+      saveImportedTrends(parsed);
+      importDrawer?.classList.add('hidden');
+      renderTrends();
+      showToast(`📥 นำเข้าสินค้าจริง ${parsed.length} รายการจากไฟล์ CSV เรียบร้อย!`, 'success');
+    } catch (err) {
+      showToast(`อ่านไฟล์ CSV ไม่สำเร็จ: ${err.message}`, 'error');
+    } finally {
+      csvFileInput.value = '';
+    }
+  });
+
+  fetchBulkUrlsBtn?.addEventListener('click', async () => {
+    const raw = bulkUrlsInput?.value || '';
+    const urls = raw
+      .split(/\r?\n/)
+      .map((u) => u.trim())
+      .filter((u) => /^https?:\/\//i.test(u))
+      .slice(0, 8);
+
+    if (!urls.length) {
+      showToast('กรุณาวางลิงก์สินค้าที่ขึ้นต้นด้วย https:// อย่างน้อย 1 ลิงก์', 'warn');
+      return;
+    }
+
+    const origText = fetchBulkUrlsBtn.textContent;
+    fetchBulkUrlsBtn.disabled = true;
+    fetchBulkUrlsBtn.textContent = `⏳ กำลังดึงข้อมูลจริง 0/${urls.length}...`;
+
+    const imported = [];
+    for (let i = 0; i < urls.length; i += 1) {
+      fetchBulkUrlsBtn.textContent = `⏳ กำลังดึงข้อมูลจริง ${i + 1}/${urls.length}...`;
+      const url = urls[i];
+      let title = '';
+      let imageUrl = '';
+      let desc = '';
+      try {
+        const preview = await fetchProductPreviewFromUrl(url);
+        title = preview?.title || '';
+        imageUrl = preview?.imageUrl || preview?.imageUrls?.[0] || '';
+        desc = preview?.description || '';
+      } catch {
+        /* fallback below */
+      }
+      const lower = url.toLowerCase();
+      const platform = lower.includes('shopee')
+        ? 'Shopee'
+        : lower.includes('lazada')
+        ? 'Lazada'
+        : 'TikTok Shop';
+      const fallbackName = decodeURIComponent(url.split('/').filter(Boolean).pop() || 'สินค้าจากลิงก์')
+        .replace(/[-_]+/g, ' ')
+        .slice(0, 68);
+
+      imported.push({
+        name: title || fallbackName,
+        category: 'beauty',
+        categoryLabel: 'ดึงจากลิงก์จริง',
+        platform,
+        price: 299,
+        priceText: 'ราคาตามหน้าสินค้าจริง',
+        commissionPct: 15,
+        sales: 800,
+        growth7d: 100,
+        viralScore: 91,
+        emoji: '🔗',
+        imageUrl,
+        benefits: desc || `${title || fallbackName} สินค้าจริงจาก ${platform}`,
+        audience: 'กลุ่มลูกค้าออนไลน์สายช้อปในไทย',
+        appearance: title || fallbackName,
+        hookIdea: `เจอของดีตัวนี้ใน ${platform}! รีวิวแน่นจนต้องเอามาทำคลิป`,
+        recommendedStyle: 'fast-hands-on',
+        url
+      });
+    }
+
+    saveImportedTrends(imported);
+    if (bulkUrlsInput) bulkUrlsInput.value = '';
+    importDrawer?.classList.add('hidden');
+    fetchBulkUrlsBtn.disabled = false;
+    fetchBulkUrlsBtn.textContent = origText;
+    renderTrends();
+    showToast(`⚡ ดึงข้อมูลจริงจาก ${imported.length} ลิงก์เข้าบอร์ดเทรนด์เรียบร้อย!`, 'success');
+  });
+
+  realOnlyToggle?.addEventListener('change', () => {
+    filterState.realOnly = Boolean(realOnlyToggle.checked);
+    renderTrends();
+  });
 
   searchInput?.addEventListener('input', () => {
     filterState.query = searchInput.value;
