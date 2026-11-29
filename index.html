@@ -14,7 +14,8 @@
       content="สตูดิโอสร้างพรอมภาพนิ่ง Imagen และคลิปขายของ 10 วิ สำหรับ Google Flow (Veo 3 / Veo 2 / Scenebuilder)"
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#0b0e16" />
+    <link rel="manifest" href="./manifest.webmanifest" />
 
     <!-- Inline Google 4-Color Studio Favicon -->
     <link
@@ -164,6 +165,15 @@
             rel="noopener noreferrer"
           >
             รับ Gemini Key ฟรี ↗
+          </a>
+          <a
+            class="api-help-link sidebar-key-link"
+            href="https://github.com/Joyboy2680/ai-ad-studio-th/releases/latest"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="ดาวน์โหลดโปรแกรม Windows (.exe) แบบเปิดใช้งานแยกไม่ต้องเปิดเบราว์เซอร์"
+          >
+            💻 ดาวน์โหลดโปรแกรม (.exe) ↗
           </a>
         </div>
       </aside>
@@ -1637,5 +1647,12 @@
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script type="module" src="./js/app.js"></script>
+    <script>
+      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+    </script>
   </body>
 </html>

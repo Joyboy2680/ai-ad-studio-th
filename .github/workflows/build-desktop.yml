@@ -1,0 +1,54 @@
+name: Build Standalone Desktop Program (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'desktop-app/**'
+      - 'index.html'
+      - 'styles.css'
+      - 'js/**'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install desktop dependencies
+        working-directory: desktop-app
+        run: npm install
+
+      - name: Build Windows Portable .exe
+        working-directory: desktop-app
+        run: npm run build:win
+
+      - name: Upload Portable .exe Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AI-Ad-Studio-TH-Windows-Portable
+          path: desktop-app/dist/AI-Ad-Studio-TH-Portable.exe
+
+      - name: Publish to GitHub Release (desktop-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: AI Ad Studio TH — โปรแกรมเดสก์ท็อป (.exe)
+          body: |
+            ดาวน์โหลดไฟล์ **`AI-Ad-Studio-TH-Portable.exe`** ด้านล่าง แล้วดับเบิลคลิกเปิดใช้งานได้เลย (ไม่ต้องติดตั้ง)
+            - ครบทุกฟีเจอร์: สินค้าติดเทรนด์ (#trends), AI Auto-Fill, สไลด์คลิป 0–10 วิ, Imagen, UGC 4 ช่อง, แคปชั่น, ประวัติงาน, บรีฟ PDF และโหมดมืด/สว่าง
+          files: desktop-app/dist/AI-Ad-Studio-TH-Portable.exe
+          make_latest: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
