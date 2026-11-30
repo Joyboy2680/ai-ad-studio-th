@@ -363,7 +363,12 @@ async function compressImageFromUrlTo640(imageUrl) {
     }
   };
 
+  const isLocalDesktop =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
+
   const candidates = [
+    ...(isLocalDesktop ? [`/api/proxy-image?url=${encodeURIComponent(imageUrl)}`] : []),
     imageUrl,
     `https://wsrv.nl/?url=${encodeURIComponent(imageUrl)}&w=640&h=640&fit=inside&output=jpeg&q=85`,
     `https://api.allorigins.win/raw?url=${encodeURIComponent(imageUrl)}`
@@ -694,6 +699,10 @@ async function prefetchProductFromUrlOnPaste(rawUrl, options = {}) {
   }
   if (preview.description && (canOverwriteSample || !el.productBenefitsInput.value.trim())) {
     el.productBenefitsInput.value = preview.description;
+    state.isSamplePreload = false;
+  }
+  if (preview.price && (canOverwriteSample || !el.productPriceInput.value.trim())) {
+    el.productPriceInput.value = preview.price;
     state.isSamplePreload = false;
   }
 
@@ -2384,6 +2393,27 @@ function initTrendsRadar() {
     }
   }
 
+  // Detect Desktop Standalone Program Native Engine (/api/status)
+  if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+    fetch('/api/status')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((info) => {
+        if (info?.desktopEngine) {
+          const titleEl = document.getElementById('sidebarStatusTitle');
+          const subEl = document.getElementById('sidebarStatusSub');
+          const dotEl = document.getElementById('sidebarStatusDot');
+          if (titleEl && !el.apiKeyInput?.value.trim()) {
+            titleEl.textContent = '🖥️ Desktop Engine พร้อมใช้';
+          }
+          if (subEl) {
+            subEl.textContent = 'ดึงข้อมูล & รูปสินค้าจริงไร้ CORS อัตโนมัติ';
+          }
+          dotEl?.classList.add('connected');
+        }
+      })
+      .catch(() => {});
+  }
+
   function applyProductToStudio(prod, { autoGenerate = false } = {}) {
     if (!prod) return;
     state.isSamplePreload = false;
@@ -2397,6 +2427,13 @@ function initTrendsRadar() {
     if (prod.recommendedStyle) {
       state.selectedClipStyle = prod.recommendedStyle;
       renderClipStyles();
+    }
+
+    // Automatically pull real product image into Ingredient 1 if available
+    if (prod.imageUrl && /^https?:\/\//i.test(prod.imageUrl)) {
+      applyRemoteProductImageToIngredient1(prod.imageUrl, prod.url || '')
+        .then(() => renderStudioOverviewHub())
+        .catch(() => {});
     }
 
     if (autoGenerate) {

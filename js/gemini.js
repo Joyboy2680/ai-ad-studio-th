@@ -542,10 +542,39 @@ export async function fetchProductPreviewFromUrl(rawUrl) {
       imageUrls: [normalizedUrl],
       title: '',
       description: '',
+      price: '',
       finalUrl: normalizedUrl,
       blockedReason: '',
       source: 'direct-image'
     };
+  }
+
+  // 0) Desktop Standalone Program Native Engine (zero CORS, real HTTP + Chromium DOM extraction)
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+  ) {
+    try {
+      const nativeRes = await fetchJsonWithTimeout(
+        `/api/fetch-product?url=${encodeURIComponent(normalizedUrl)}`,
+        11000
+      );
+      if (nativeRes && (nativeRes.title || (nativeRes.imageUrls && nativeRes.imageUrls.length) || nativeRes.blockedReason)) {
+        const imgs = Array.isArray(nativeRes.imageUrls) ? nativeRes.imageUrls : [];
+        return {
+          imageUrl: nativeRes.imageUrl || imgs[0] || '',
+          imageUrls: imgs,
+          title: nativeRes.title || '',
+          description: nativeRes.description || '',
+          price: nativeRes.price || '',
+          finalUrl: normalizedUrl,
+          blockedReason: nativeRes.blockedReason || '',
+          source: (nativeRes.sourcesUsed || ['desktop-native']).join('+')
+        };
+      }
+    } catch {
+      /* fall through to browser fallbacks */
+    }
   }
 
   let bestTitle = '';
