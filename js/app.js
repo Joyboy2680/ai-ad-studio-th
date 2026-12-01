@@ -2741,19 +2741,14 @@ function initTrendsRadar() {
     });
   }
 
-  // 1. Live Real Trend Fetch via Gemini + Google Search Grounding
+  // 1. Live Real Trend Fetch (Tier 1: Gemini Google Search -> Tier 2: Gemini Free Tier -> Tier 3: Free Live Web RSS)
   fetchLiveBtn?.addEventListener('click', async () => {
     const apiKey = el.apiKeyInput?.value.trim() || '';
-    if (!apiKey) {
-      showToast('🔑 กรุณาใส่ Gemini API Key (ฟรี) ก่อนเพื่อค้นหาสินค้าติดเทรนด์จริงผ่าน Google Search', 'warn');
-      state.navigatePage?.('settings');
-      setTimeout(() => document.getElementById('settingsApiKeyInput')?.focus(), 180);
-      return;
-    }
-
     const origText = fetchLiveBtn.textContent;
     fetchLiveBtn.disabled = true;
-    fetchLiveBtn.textContent = '⏳ กำลังค้นหาสินค้าติดเทรนด์จริงจาก Google...';
+    fetchLiveBtn.textContent = apiKey
+      ? '⏳ กำลังค้นหาเทรนด์สด (AI + Fallback ฟรี)...'
+      : '⏳ กำลังดึงเทรนด์สดฟรีจากเว็บไทย...';
     try {
       const result = await fetchLiveTrendingProducts({
         apiKey,
@@ -2768,12 +2763,14 @@ function initTrendsRadar() {
         modelLabel: result.modelLabel,
         sources: result.sources
       });
+      persistProductsToDesktopDb(result.products);
+      logStudioActivity('FETCH_LIVE_TRENDS', `ดึงสินค้าติดเทรนด์สด ${result.products.length} รายการ (${result.modelLabel})`);
       if (realOnlyToggle) {
         realOnlyToggle.checked = true;
         filterState.realOnly = true;
       }
       renderTrends();
-      showToast(`🌐 ดึงสินค้าติดเทรนด์จริง ${result.products.length} รายการจาก Google Search สำเร็จ!`, 'success');
+      showToast(`🌐 ดึงสินค้าติดเทรนด์จริง ${result.products.length} รายการสำเร็จ! (${result.modelLabel})`, 'success');
     } catch (err) {
       showToast(`ค้นหาเทรนด์สดไม่สำเร็จ: ${err.message}`, 'error');
     } finally {

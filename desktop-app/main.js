@@ -925,6 +925,28 @@ function startLocalServer(webRoot) {
         return sendJson(res, 200, { ok: true, opened: targetDir });
       }
 
+      if (pathname === '/api/search-trends') {
+        const q = parsedUrl.searchParams.get('q') || 'สินค้าขายดี TikTok Shop Shopee';
+        const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=th&gl=TH&ceid=TH:th`;
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 7000);
+          const resp = await fetch(rssUrl, {
+            signal: controller.signal,
+            headers: { 'User-Agent': BROWSER_UA, 'Accept-Language': 'th-TH,th;q=0.9' }
+          });
+          clearTimeout(timer);
+          const xml = resp.ok ? await resp.text() : '';
+          res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8', 'Access-Control-Allow-Origin': '*' });
+          res.end(xml);
+          return;
+        } catch {
+          res.writeHead(502);
+          res.end('');
+          return;
+        }
+      }
+
       if (pathname === '/api/fetch-product') {
         const targetUrl = parsedUrl.searchParams.get('url') || '';
         if (!targetUrl) return sendJson(res, 400, { error: 'Missing url parameter' });
