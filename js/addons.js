@@ -149,17 +149,23 @@ export function initMenuBarAndAddons({
     }
   }
 
-  let savedTheme = 'dark';
+  let savedTheme = 'light';
   try {
-    savedTheme = localStorage.getItem(STORAGE_THEME) || 'dark';
+    savedTheme = localStorage.getItem(`${STORAGE_THEME}_v2`) || 'light';
   } catch {
-    savedTheme = 'dark';
+    savedTheme = 'light';
   }
   applyTheme(savedTheme);
 
   themeToggleBtn?.addEventListener('click', () => {
     const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-    applyTheme(current === 'light' ? 'dark' : 'light', { notify: true });
+    const next = current === 'light' ? 'dark' : 'light';
+    applyTheme(next, { notify: true });
+    try {
+      localStorage.setItem(`${STORAGE_THEME}_v2`, next);
+    } catch {
+      /* ignore */
+    }
   });
 
   // Beginner-Friendly Quick-Start Guide, Simple Mode & Quick Help Modal

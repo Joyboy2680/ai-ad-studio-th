@@ -1,8 +1,9 @@
-const CACHE_NAME = 'ai-ad-studio-th-v1';
+const CACHE_NAME = 'ai-ad-studio-th-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './minimal-theme.css',
   './manifest.webmanifest',
   './js/app.js',
   './js/addons.js',

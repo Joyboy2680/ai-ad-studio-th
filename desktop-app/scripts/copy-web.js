@@ -7,7 +7,7 @@ const webDest = path.resolve(__dirname, '..', 'web');
 fs.rmSync(webDest, { recursive: true, force: true });
 fs.mkdirSync(webDest, { recursive: true });
 
-for (const file of ['index.html', 'styles.css', 'manifest.webmanifest', 'sw.js']) {
+for (const file of ['index.html', 'styles.css', 'minimal-theme.css', 'manifest.webmanifest', 'sw.js']) {
   const src = path.join(repoRoot, file);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(webDest, file));
