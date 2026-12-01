@@ -6391,6 +6391,188 @@ html[data-theme="light"] .desktop-log-tag {
   }
 }
 
+/* ==========================================================================
+   Mobile Perfection v4 — Native-App Fit, Above-the-Fold Focus & Ergonomics
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  /* Crisp 36x36 icon-only menu trigger so title gets maximum space */
+  #mobileSidebarToggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* Symmetrical 2x2 sub-action grid inside Home Hub hero card */
+  .hub-hero-sub-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .hub-hero-sub-actions > button {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 8px;
+    font-size: 0.76rem;
+  }
+
+  /* Hide duplicate Output heading & cramped Swipe hint on mobile Slides */
+  .output-heading-wrap,
+  .carousel-controls .nav-hint {
+    display: none !important;
+  }
+
+  .carousel-toolbar {
+    gap: 8px;
+  }
+
+  .carousel-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  /* Clean 2-row prompt actions: Primary Gemini full-width + 2 secondary side-by-side */
+  .prompt-box-actions {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .prompt-box-actions > .btn-gemini-sm {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 9px 12px;
+  }
+
+  .prompt-box-actions > .btn-copy-sm {
+    width: 100%;
+    justify-content: center;
+    padding: 7px 8px;
+    font-size: 0.74rem;
+  }
+
+  /* Compact Above-the-Fold Trends Radar on Mobile */
+  .trends-live-bar {
+    padding: 12px 13px;
+    gap: 10px;
+    border-radius: 16px;
+  }
+
+  .trends-live-pill {
+    font-size: 0.74rem;
+    line-height: 1.4;
+  }
+
+  .trends-live-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+  }
+
+  .trends-live-actions > .trends-live-fetch-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 9px 12px;
+  }
+
+  .trends-live-actions > #toggleImportTrendsBtn,
+  .trends-live-actions > .trends-real-only-toggle {
+    justify-content: center;
+    width: 100%;
+    padding: 7px 8px;
+    font-size: 0.74rem;
+  }
+
+  /* 1-Row Horizontal Swipeable KPI Strip (Saves 140px vertically!) */
+  .trends-kpi-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 2px;
+  }
+
+  .trends-kpi-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .trends-kpi-card {
+    flex: 0 0 auto;
+    min-width: 132px;
+    padding: 10px 12px;
+    border-radius: 13px;
+  }
+
+  .trends-kpi-card strong {
+    font-size: 0.88rem;
+  }
+
+  /* Compact 2-Column Filter Toolbar on Mobile */
+  .trends-toolbar-card {
+    padding: 12px;
+    gap: 9px;
+    border-radius: 16px;
+  }
+
+  .trends-toolbar-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .trends-search-wrap {
+    grid-column: 1 / -1;
+  }
+
+  .trends-toolbar-row .trends-select,
+  .trends-toolbar-row #toggleAddTrendFormBtn {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    justify-content: center;
+  }
+
+  /* Tighter Settings Panel on Mobile */
+  .settings-panel {
+    padding: 14px;
+  }
+
+  .settings-box {
+    padding: 13px;
+  }
+
+  .desktop-automation-card {
+    padding: 14px;
+  }
+
+  .desktop-auto-btns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+    width: 100%;
+  }
+
+  .desktop-auto-btns > #runDesktopSyncBtn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .desktop-auto-btns > button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+
 
 
 

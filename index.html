@@ -187,7 +187,8 @@
           <div class="header-inner">
             <div class="brand-group">
               <button type="button" id="mobileSidebarToggle" class="btn-secondary-sm mobile-only-btn" aria-label="เปิดแถบเมนู">
-                ☰ เมนู
+                <span>☰</span>
+                <span class="hide-on-xs">เมนู</span>
               </button>
               <button type="button" id="backToHomeBtn" class="btn-secondary-sm hidden" title="กลับหน้าหลัก สตูดิโอผลลัพธ์พร้อมใช้งาน">
                 ← กลับหน้าหลัก
@@ -1641,6 +1642,10 @@
 
     <!-- Native-Style Mobile Bottom Navigation Bar (<= 900px) -->
     <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="แถบเมนูลัดมือถือ">
+      <button type="button" class="mob-nav-btn" data-mobile-page="trends">
+        <span class="mob-nav-icon">🔥</span>
+        <span class="mob-nav-label">เทรนด์</span>
+      </button>
       <button type="button" class="mob-nav-btn" data-mobile-page="input">
         <span class="mob-nav-icon">✨</span>
         <span class="mob-nav-label">กรอกลิงก์</span>
@@ -1649,13 +1654,9 @@
         <span class="mob-nav-icon">🏠</span>
         <span class="mob-nav-label">สตูดิโอ</span>
       </button>
-      <button type="button" class="mob-nav-btn" data-mobile-page="ugc-grid">
-        <span class="mob-nav-icon">🖼️</span>
-        <span class="mob-nav-label">UGC 4 ช่อง</span>
-      </button>
-      <button type="button" class="mob-nav-btn" data-mobile-page="sheet">
-        <span class="mob-nav-icon">📊</span>
-        <span class="mob-nav-label">Sheet</span>
+      <button type="button" class="mob-nav-btn" data-mobile-page="slides">
+        <span class="mob-nav-icon">🎬</span>
+        <span class="mob-nav-label">คลิป 10 วิ</span>
       </button>
       <button type="button" id="mobileBottomMenuBtn" class="mob-nav-btn" aria-label="เปิดเมนูทั้งหมด">
         <span class="mob-nav-icon">☰</span>
