@@ -59,6 +59,19 @@ import {
   deleteCustomTrend,
   parseCsvTrends
 } from './trends.js';
+import {
+  getDesktopStatus,
+  isDesktopEngineActive,
+  logStudioActivity,
+  fetchStudioLogs,
+  persistCampaignToDesktopDb,
+  persistProductsToDesktopDb,
+  fetchDesktopDbProducts,
+  triggerDesktopSyncNow,
+  updateDesktopAutomationConfig,
+  openDesktopDataFolder,
+  launchGeminiAutoInDesktop
+} from './desktop-bridge.js';
 
 const STORAGE_API_KEY = 'ai_ad_studio_th_gemini_api_key';
 const MAX_IMAGE_DIM = 640;
@@ -1915,9 +1928,33 @@ function initUgcGridStudio() {
       copied = false;
     }
 
+    // Desktop .exe Automation: open persistent Gemini window, auto-paste prompt & auto-click Send!
+    if (isDesktopEngineActive()) {
+      if (el.ugcGeminiWorkflowBanner) el.ugcGeminiWorkflowBanner.classList.remove('hidden');
+      el.ugcImageStatus.textContent = '🤖 กำลังเปิด Gemini วาง Prompt 1:1 และกดสร้างรูปให้อัตโนมัติ...';
+      launchGeminiAutoInDesktop({
+        prompt,
+        mode: 'image',
+        productName: el.productNameInput?.value?.trim() || 'สินค้า'
+      }).then((res) => {
+        if (res?.submitted) {
+          el.ugcImageStatus.textContent = '✓ เปิด Gemini วาง Prompt และกดสร้างรูปอัตโนมัติแล้ว! (บันทึกลงฐานข้อมูล & Log เรียบร้อย)';
+          showToast('🤖 เปิด Gemini วาง Prompt และกดสร้างรูปให้อัตโนมัติแล้ว!', 'success');
+        } else if (res?.pasted) {
+          el.ugcImageStatus.textContent = '✓ เปิด Gemini และวาง Prompt ให้แล้ว กดส่งในหน้าต่าง Gemini ได้เลย';
+          showToast('✓ วาง Prompt ในหน้าต่าง Gemini ให้แล้ว!', 'success');
+        } else {
+          el.ugcImageStatus.textContent = '🔑 กรุณาล็อกอิน Google ในหน้าต่าง Gemini ครั้งแรก (คัดลอก Prompt ไว้ในคลิปบอร์ดให้แล้ว)';
+          showToast('เปิดหน้าต่าง Gemini แล้ว กรุณาล็อกอินครั้งแรก (ครั้งต่อไปจะกดสร้างอัตโนมัติ)', 'info');
+        }
+      });
+      return;
+    }
+
     // Open Gemini Web synchronously within the click gesture so popup blockers do not block it
     const geminiUrl = 'https://gemini.google.com/app';
     const openedWin = window.open(geminiUrl, '_blank', 'noopener,noreferrer');
+    logStudioActivity('GEMINI_IMAGE_WEB', `เปิดเว็บ Gemini สร้างรูป UGC 4 ช่อง (${el.productNameInput?.value?.trim() || 'สินค้า'})`);
 
     if (el.ugcGeminiWorkflowBanner) {
       el.ugcGeminiWorkflowBanner.classList.remove('hidden');
@@ -2320,6 +2357,146 @@ function init() {
   state.navigatePage = navCtrl?.navigateToPage || null;
   initStudioProFeatures();
   initTrendsRadar();
+  initDesktopAutomationPanel();
+}
+
+async function initDesktopAutomationPanel() {
+  const badgeEl = document.getElementById('desktopAutoBadge');
+  const statusSubEl = document.getElementById('desktopAutoStatusSub');
+  const autoSyncToggle = document.getElementById('autoSyncEnabledToggle');
+  const geminiAutoToggle = document.getElementById('geminiAutoSubmitToggle');
+  const syncUrlInput = document.getElementById('syncSourceUrlInput');
+  const runSyncBtn = document.getElementById('runDesktopSyncBtn');
+  const openFolderBtn = document.getElementById('openDataFolderBtn');
+  const openWatchBtn = document.getElementById('openWatchCsvBtn');
+  const refreshLogsBtn = document.getElementById('refreshLogsBtn');
+  const logListEl = document.getElementById('desktopActivityLogList');
+  const statProductsEl = document.getElementById('dbStatProducts');
+  const statCampaignsEl = document.getElementById('dbStatCampaigns');
+  const statGensEl = document.getElementById('dbStatGenerations');
+
+  async function renderLogs() {
+    if (!logListEl) return;
+    const { logs } = await fetchStudioLogs();
+    if (!logs.length) {
+      logListEl.innerHTML = '<div class="desktop-log-empty">ยังไม่มีบันทึกกิจกรรม</div>';
+      return;
+    }
+    logListEl.innerHTML = logs
+      .slice(0, 30)
+      .map(
+        (l) => `
+        <div class="desktop-log-row">
+          <span class="desktop-log-tag">${escapeHtml(l.action || 'LOG')}</span>
+          <span class="desktop-log-msg">${escapeHtml(l.summary || '')}</span>
+          <span class="desktop-log-time">${escapeHtml(l.ts ? formatShortThaiDate(l.ts) : '')}</span>
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  async function refreshStatusAndDb() {
+    const status = await getDesktopStatus(true);
+    if (status?.desktopEngine) {
+      if (badgeEl) {
+        badgeEl.textContent = '🖥️ Desktop Engine ON';
+        badgeEl.classList.add('mint');
+      }
+      if (statusSubEl) {
+        statusSubEl.textContent = `ฐานข้อมูล: ${status.dbFile} • ซิงก์ล่าสุด: ${status.lastSyncAt ? formatShortThaiDate(status.lastSyncAt) : 'กำลังซิงก์...'}`;
+      }
+      if (autoSyncToggle) autoSyncToggle.checked = status.settings?.autoSyncEnabled !== false;
+      if (geminiAutoToggle) geminiAutoToggle.checked = status.settings?.geminiAutoSubmit !== false;
+      if (syncUrlInput && status.settings?.syncSourceUrl) syncUrlInput.value = status.settings.syncSourceUrl;
+      if (statProductsEl) statProductsEl.textContent = String(status.counts?.products || 0);
+      if (statCampaignsEl) statCampaignsEl.textContent = String(status.counts?.campaigns || 0);
+      if (statGensEl) statGensEl.textContent = String(status.counts?.generations || 0);
+
+      // Sync current local products into Desktop DB so 1-min CSV export always has full data
+      persistProductsToDesktopDb(getAllTrendingProducts());
+      // Also pull any CSV-watched products from Desktop DB into trends board
+      const dbProds = await fetchDesktopDbProducts();
+      const importedOnly = dbProds.filter((p) => p.isImported || p.isLive);
+      if (importedOnly.length) {
+        saveImportedTrends(importedOnly);
+      }
+    } else {
+      if (badgeEl) badgeEl.textContent = '🌐 Web Mode';
+      if (statusSubEl) {
+        statusSubEl.textContent = 'เปิดผ่านไฟล์โปรแกรม AI-Ad-Studio-TH-Portable.exe เพื่อใช้ระบบเซฟ .CSV ทุก 1 นาที + ฐานข้อมูล + กดสร้าง Gemini อัตโนมัติ';
+      }
+    }
+    await renderLogs();
+  }
+
+  autoSyncToggle?.addEventListener('change', async () => {
+    if (!isDesktopEngineActive()) {
+      showToast('ฟีเจอร์เซฟ .CSV อัตโนมัติทุก 1 นาที ทำงานในไฟล์โปรแกรม Desktop (.exe)', 'info');
+      return;
+    }
+    await updateDesktopAutomationConfig({ autoSyncEnabled: Boolean(autoSyncToggle.checked) });
+    showToast(autoSyncToggle.checked ? '⏱️ เปิดซิงก์ & เซฟ .CSV อัตโนมัติทุก 1 นาทีแล้ว' : 'ปิดซิงก์อัตโนมัติชั่วคราวแล้ว', 'success');
+    await renderLogs();
+  });
+
+  geminiAutoToggle?.addEventListener('change', async () => {
+    if (!isDesktopEngineActive()) {
+      showToast('ฟีเจอร์วาง Prompt & กดส่งใน Gemini อัตโนมัติ ทำงานในไฟล์โปรแกรม Desktop (.exe)', 'info');
+      return;
+    }
+    await updateDesktopAutomationConfig({ geminiAutoSubmit: Boolean(geminiAutoToggle.checked) });
+    showToast(geminiAutoToggle.checked ? '🤖 เปิดกดสร้างใน Gemini อัตโนมัติแล้ว' : 'เปลี่ยนเป็นวาง Prompt อย่างเดียว (ไม่กดส่งเอง)', 'success');
+    await renderLogs();
+  });
+
+  syncUrlInput?.addEventListener('change', async () => {
+    if (!isDesktopEngineActive()) return;
+    await updateDesktopAutomationConfig({ syncSourceUrl: syncUrlInput.value.trim() });
+    showToast('บันทึกลิงก์ซิงก์สินค้าขายดีทุก 1 นาทีแล้ว', 'success');
+  });
+
+  runSyncBtn?.addEventListener('click', async () => {
+    if (!isDesktopEngineActive()) {
+      showToast('กำลังเปิดหน้าดาวน์โหลดไฟล์โปรแกรม .exe (สำหรับซิงก์ไฟล์ .CSV ลงเครื่อง)', 'info');
+      window.open('https://github.com/Joyboy2680/ai-ad-studio-th/releases/latest', '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const orig = runSyncBtn.textContent;
+    runSyncBtn.disabled = true;
+    runSyncBtn.textContent = '⏳ กำลังซิงก์ & เซฟ .CSV...';
+    try {
+      persistProductsToDesktopDb(getAllTrendingProducts());
+      const res = await triggerDesktopSyncNow();
+      await refreshStatusAndDb();
+      showToast(`✓ ซิงก์ & เซฟไฟล์ .CSV เรียบร้อยแล้ว (${res?.totalProducts || 0} รายการ)`, 'success');
+    } catch (err) {
+      showToast(`ซิงก์ไม่สำเร็จ: ${err.message}`, 'error');
+    } finally {
+      runSyncBtn.disabled = false;
+      runSyncBtn.textContent = orig;
+    }
+  });
+
+  openFolderBtn?.addEventListener('click', async () => {
+    if (!(await openDesktopDataFolder('root'))) {
+      showToast('ใช้ปุ่มนี้ได้เมื่อเปิดผ่านไฟล์โปรแกรม Desktop (.exe)', 'info');
+    }
+  });
+
+  openWatchBtn?.addEventListener('click', async () => {
+    if (!(await openDesktopDataFolder('watch'))) {
+      showToast('ใช้ปุ่มนี้ได้เมื่อเปิดผ่านไฟล์โปรแกรม Desktop (.exe)', 'info');
+    }
+  });
+
+  refreshLogsBtn?.addEventListener('click', refreshStatusAndDb);
+
+  await refreshStatusAndDb();
+  // Keep DB stats & logs refreshed every 60s when running inside Desktop .exe
+  if (isDesktopEngineActive()) {
+    setInterval(refreshStatusAndDb, 60000);
+  }
 }
 
 function initTrendsRadar() {
@@ -2781,7 +2958,7 @@ function saveCurrentCampaignToHistory() {
   if (!state.plan) return;
   const productName =
     el.productNameInput?.value?.trim() || state.plan.productName || 'สินค้าไม่มีชื่อ';
-  saveProjectToHistory({
+  const entry = {
     productName,
     productUrl: el.productUrlInput?.value?.trim() || '',
     benefits: el.productBenefitsInput?.value?.trim() || '',
@@ -2795,6 +2972,12 @@ function saveCurrentCampaignToHistory() {
     characterAnchor: el.characterAnchorInput?.value?.trim() || '',
     thumbDataUrl: state.ingredients?.[1]?.dataUrl || '',
     plan: state.plan
+  };
+  saveProjectToHistory(entry);
+  persistCampaignToDesktopDb(entry);
+  logStudioActivity('GENERATE_PLAN', `สร้างชุดพรอมต์ 0–10 วิ สำหรับ “${productName}”`, {
+    flowMode: state.selectedFlowMode,
+    aspectRatio: entry.aspectRatio
   });
   renderHubProjectHistory();
 }
@@ -2989,11 +3172,43 @@ function launchSlideGeminiWithPromptSync(promptText, bannerTitle, toastMessage) 
     copied = false;
   }
 
+  // Desktop .exe Automation: open persistent Gemini window, auto-paste video prompt & auto-click Send!
+  if (isDesktopEngineActive()) {
+    if (el.slideGeminiWorkflowBanner) el.slideGeminiWorkflowBanner.classList.remove('hidden');
+    if (el.slideGeminiBannerTitle) {
+      el.slideGeminiBannerTitle.textContent = '🤖 กำลังเปิด Gemini วาง Prompt วิดีโอและกดสร้างให้อัตโนมัติ...';
+    }
+    launchGeminiAutoInDesktop({
+      prompt: cleanPrompt,
+      mode: 'video',
+      productName: el.productNameInput?.value?.trim() || state.plan?.productName || 'สินค้า'
+    }).then((res) => {
+      if (res?.submitted) {
+        if (el.slideGeminiBannerTitle) {
+          el.slideGeminiBannerTitle.textContent = '✓ เปิด Gemini วาง Prompt วิดีโอ และกดสร้างอัตโนมัติแล้ว! (บันทึกลงฐานข้อมูล & Log เรียบร้อย)';
+        }
+        showToast('🤖 เปิด Gemini วาง Prompt วิดีโอ และกดสร้างให้อัตโนมัติแล้ว!', 'success');
+      } else if (res?.pasted) {
+        if (el.slideGeminiBannerTitle) {
+          el.slideGeminiBannerTitle.textContent = '✓ เปิด Gemini และวาง Prompt วิดีโอให้แล้ว กดส่งในหน้าต่าง Gemini ได้เลย';
+        }
+        showToast('✓ วาง Prompt วิดีโอในหน้าต่าง Gemini ให้แล้ว!', 'success');
+      } else {
+        if (el.slideGeminiBannerTitle) {
+          el.slideGeminiBannerTitle.textContent = '🔑 กรุณาล็อกอิน Google ในหน้าต่าง Gemini ครั้งแรก (คัดลอก Prompt ไว้ในคลิปบอร์ดให้แล้ว)';
+        }
+        showToast('เปิดหน้าต่าง Gemini แล้ว กรุณาล็อกอินครั้งแรก (ครั้งต่อไปจะกดสร้างอัตโนมัติ)', 'info');
+      }
+    });
+    return;
+  }
+
   const openedWin = window.open(
     'https://gemini.google.com/app',
     '_blank',
     'noopener,noreferrer'
   );
+  logStudioActivity('GEMINI_VIDEO_WEB', `เปิดเว็บ Gemini สร้างวิดีโอ (${el.productNameInput?.value?.trim() || 'สินค้า'})`);
 
   if (el.slideGeminiWorkflowBanner) {
     el.slideGeminiWorkflowBanner.classList.remove('hidden');

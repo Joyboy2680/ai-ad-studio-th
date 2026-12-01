@@ -705,6 +705,77 @@
                 </div>
               </div>
             </div>
+
+            <!-- Desktop Automation, 1-Min Auto-CSV Sync, Local DB & Activity Log -->
+            <div id="desktopAutomationCard" class="desktop-automation-card">
+              <div class="desktop-auto-head">
+                <div>
+                  <div class="settings-box-title">
+                    <span class="step-badge step-mint">04</span>
+                    <span>🖥️ ระบบอัตโนมัติ (Desktop .exe) — ซิงก์ .CSV ทุก 1 นาที • ฐานข้อมูล • Gemini อัตโนมัติ • ไฟล์ Log</span>
+                  </div>
+                  <small id="desktopAutoStatusSub">ตรวจสอบโหมด Desktop Engine...</small>
+                </div>
+                <span id="desktopAutoBadge" class="menu-badge">Web Mode</span>
+              </div>
+
+              <div class="desktop-auto-grid">
+                <div class="desktop-auto-col">
+                  <label class="settings-toggle-row">
+                    <span>⏱️ เซฟไฟล์ .CSV รายการสินค้าขายดีอัตโนมัติทุก 1 นาที</span>
+                    <input type="checkbox" id="autoSyncEnabledToggle" checked />
+                  </label>
+                  <label class="settings-toggle-row">
+                    <span>🤖 เปิดหน้าเว็บ Gemini → วาง Prompt → กดสร้างรูป/วิดีโออัตโนมัติ</span>
+                    <input type="checkbox" id="geminiAutoSubmitToggle" checked />
+                  </label>
+                  <div class="field-group">
+                    <label class="field-label" for="syncSourceUrlInput">ลิงก์หน้ารายการสินค้าขายดี / ลิงก์ .CSV สำหรับซิงก์ทุก 1 นาที (ไม่บังคับ)</label>
+                    <input
+                      type="url"
+                      id="syncSourceUrlInput"
+                      class="field-input mono"
+                      placeholder="https://... (หรือวางไฟล์ .csv ในโฟลเดอร์ watch-csv)"
+                    />
+                  </div>
+                  <div class="desktop-auto-btns">
+                    <button type="button" id="runDesktopSyncBtn" class="btn-quickstart-primary">
+                      🔄 ซิงก์ &amp; เซฟ .CSV ทันที
+                    </button>
+                    <button type="button" id="openDataFolderBtn" class="btn-secondary-sm">
+                      📂 เปิดโฟลเดอร์ DB &amp; .CSV
+                    </button>
+                    <button type="button" id="openWatchCsvBtn" class="btn-secondary-sm">
+                      📥 โฟลเดอร์ Watch CSV
+                    </button>
+                  </div>
+                </div>
+
+                <div class="desktop-auto-col">
+                  <div class="desktop-db-stats">
+                    <div class="desktop-db-stat">
+                      <span>สินค้าใน DB</span>
+                      <strong id="dbStatProducts">0</strong>
+                    </div>
+                    <div class="desktop-db-stat">
+                      <span>แคมเปญใน DB</span>
+                      <strong id="dbStatCampaigns">0</strong>
+                    </div>
+                    <div class="desktop-db-stat">
+                      <span>สร้างรูป/วิดีโอ</span>
+                      <strong id="dbStatGenerations">0</strong>
+                    </div>
+                  </div>
+                  <div class="desktop-log-header">
+                    <strong>📜 Activity Log ล่าสุด (activity.log.jsonl)</strong>
+                    <button type="button" id="refreshLogsBtn" class="btn-copy-sm">🔄 รีเฟรช Log</button>
+                  </div>
+                  <div id="desktopActivityLogList" class="desktop-log-list">
+                    <div class="desktop-log-empty">ยังไม่มีบันทึกกิจกรรม</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </section>
 
       <!-- Expandable Modular Add-ons & Tools Drawer -->
