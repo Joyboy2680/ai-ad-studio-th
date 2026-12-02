@@ -570,10 +570,11 @@ export async function fetchProductPreviewFromUrl(rawUrl) {
     };
   }
 
-  // 0) Desktop Standalone Program Native Engine (zero CORS, real HTTP + Chromium DOM extraction)
+  // 0) Standalone Server / Desktop Native Engine (zero CORS, real HTTP + Chromium DOM extraction)
   if (
     typeof window !== 'undefined' &&
-    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
+    window.location.hostname &&
+    !window.location.hostname.endsWith('.github.io')
   ) {
     try {
       const nativeRes = await fetchJsonWithTimeout(
@@ -1354,7 +1355,8 @@ ${keywordHint}
   let xmlText = '';
   const isLocalDesktop =
     typeof window !== 'undefined' &&
-    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost');
+    Boolean(window.location.hostname) &&
+    !window.location.hostname.endsWith('.github.io');
 
   const rssCandidates = [
     ...(isLocalDesktop ? [`/api/search-trends?q=${encodeURIComponent(qText)}`] : []),

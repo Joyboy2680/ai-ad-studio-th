@@ -12,10 +12,10 @@ const STORAGE_WEB_LOGS = 'ai_ad_studio_th_activity_logs_v1';
 let desktopStatusCache = null;
 
 export function isLocalDesktopHost() {
-  return (
-    typeof window !== 'undefined' &&
-    (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost')
-  );
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname || '';
+  if (!host || host.endsWith('.github.io')) return false;
+  return window.location.protocol === 'http:' || window.location.protocol === 'https:';
 }
 
 export async function getDesktopStatus(force = false) {
