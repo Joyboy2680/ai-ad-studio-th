@@ -2400,11 +2400,12 @@ async function initDesktopAutomationPanel() {
     const status = await getDesktopStatus(true);
     if (status?.desktopEngine) {
       if (badgeEl) {
-        badgeEl.textContent = '🖥️ Desktop Engine ON';
+        badgeEl.textContent = status.serverEngine ? '🌐 Server Engine ON' : '🖥️ Desktop Engine ON';
         badgeEl.classList.add('mint');
       }
       if (statusSubEl) {
-        statusSubEl.textContent = `ฐานข้อมูล: ${status.dbFile} • ซิงก์ล่าสุด: ${status.lastSyncAt ? formatShortThaiDate(status.lastSyncAt) : 'กำลังซิงก์...'}`;
+        const lanText = status.lanUrls?.[0] ? `เปิดบนมือถือ (Wi-Fi): ${status.lanUrls[0]} • ` : '';
+        statusSubEl.textContent = `${lanText}ฐานข้อมูล: ${status.dbFile} • ซิงก์ล่าสุด: ${status.lastSyncAt ? formatShortThaiDate(status.lastSyncAt) : 'กำลังซิงก์...'}`;
       }
       if (autoSyncToggle) autoSyncToggle.checked = status.settings?.autoSyncEnabled !== false;
       if (geminiAutoToggle) geminiAutoToggle.checked = status.settings?.geminiAutoSubmit !== false;

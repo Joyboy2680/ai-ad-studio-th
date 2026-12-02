@@ -567,12 +567,16 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === '/api/health' || pathname === '/api/status') {
     const db = readDatabase();
+    const lanUrls = getLanIps().map((ip) => `http://${ip}:${PORT}`);
     return sendJson(res, 200, {
       ok: true,
       serverEngine: true,
       desktopEngine: true,
       mode: 'server',
-      version: '1.3.0-server',
+      version: '1.3.1-server',
+      port: PORT,
+      localUrl: `http://localhost:${PORT}`,
+      lanUrls,
       uptimeSec: Math.round(process.uptime()),
       dataDir: DATA_DIR,
       exportsDir: EXPORTS_DIR,
