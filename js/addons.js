@@ -319,15 +319,16 @@ export function initMenuBarAndAddons({
     });
     topbarSettingsBtn?.classList.toggle('active', target === 'settings');
 
-    // 1b. Update 2-step workflow stepper visibility & active state
+    // 1b. Update 3-step workflow stepper visibility & active/done states
     if (workflowStepper) {
-      const showStepper = ['input', 'studio', 'slides', 'imagen', 'captions', 'timeline', 'ugc-grid'].includes(target);
+      const showStepper = ['trends', 'input', 'studio', 'slides', 'imagen', 'captions', 'timeline', 'ugc-grid'].includes(target);
       workflowStepper.classList.toggle('hidden', !showStepper);
-      const isStep1 = target === 'input';
+      const stepOrder = { trends: 1, input: 2, studio: 3 };
+      const currentOrder = target === 'trends' ? 1 : target === 'input' ? 2 : 3;
       workflowStepper.querySelectorAll('[data-step-page]').forEach((btn) => {
-        const isBtn1 = btn.dataset.stepPage === 'input';
-        btn.classList.toggle('active', isStep1 ? isBtn1 : !isBtn1);
-        btn.classList.toggle('done', !isStep1 && isBtn1);
+        const btnOrder = stepOrder[btn.dataset.stepPage] || 3;
+        btn.classList.toggle('active', btnOrder === currentOrder);
+        btn.classList.toggle('done', btnOrder < currentOrder);
       });
     }
 

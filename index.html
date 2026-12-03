@@ -24,11 +24,11 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 18h28v8H26v8h16v8H26v10h-8V18z' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%234285F4'/%3E%3Cstop offset='.34' stop-color='%23EA4335'/%3E%3Cstop offset='.67' stop-color='%23FBBC05'/%3E%3Cstop offset='1' stop-color='%2334A853'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E"
     />
 
-    <!-- Google Fonts: Prompt + JetBrains Mono + Mali (Thai Handwriting) -->
+    <!-- Google Fonts: IBM Plex Sans Thai + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Mali:wght@500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -42,111 +42,120 @@
         <div class="sidebar-brand">
           <div class="brand-group">
             <div class="brand-mark" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none">
-                <path
-                  d="M4 7.5C4 5.567 5.567 4 7.5 4h9C18.433 4 20 5.567 20 7.5v9c0 1.933-1.567 3.5-3.5 3.5h-9A3.5 3.5 0 0 1 4 16.5v-9Z"
-                  stroke="url(#brandG)"
-                  stroke-width="1.8"
-                />
-                <path d="M10 8.8 15.6 12 10 15.2V8.8Z" fill="url(#brandG)" />
-                <defs>
-                  <linearGradient id="brandG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#4285F4" />
-                    <stop offset="0.34" stop-color="#EA4335" />
-                    <stop offset="0.67" stop-color="#FBBC05" />
-                    <stop offset="1" stop-color="#34A853" />
-                  </linearGradient>
-                </defs>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" stroke-width="1.8" />
+                <path d="M10 8.8 15.6 12 10 15.2V8.8Z" fill="currentColor" />
               </svg>
             </div>
             <div class="brand-text">
-              <div class="sidebar-title">AI Ad Studio TH</div>
-              <span class="edition-tag">Google Flow Edition</span>
+              <div class="sidebar-title">AI Ad Studio</div>
+              <span class="edition-tag">Flow Studio TH</span>
             </div>
           </div>
           <button type="button" id="sidebarCloseBtn" class="icon-btn-mini mobile-only-btn" aria-label="ปิดเมนู">✕</button>
         </div>
 
         <nav class="sidebar-nav" id="studioMenuBar" aria-label="แถบเมนูฟังก์ชันหลักและฟังก์ชันเสริม">
-          <div class="sidebar-section-label">ขั้นตอนหลัก</div>
+          <div class="sidebar-section-label">เวิร์กโฟลว์ 3 ขั้นตอน</div>
           <div class="sidebar-group">
             <button type="button" class="side-nav-item" data-page="trends">
-              <span class="side-nav-icon">🔥</span>
-              <span class="side-nav-label">สินค้าติดเทรนด์</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </span>
+              <span class="side-nav-label">1. สินค้าติดเทรนด์</span>
               <span class="menu-badge rose">HOT</span>
             </button>
             <button type="button" class="side-nav-item" data-page="input">
-              <span class="side-nav-icon">✨</span>
-              <span class="side-nav-label">AI Auto-Fill &amp; ข้อมูลสินค้า</span>
-              <span class="menu-badge blue">01</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              </span>
+              <span class="side-nav-label">2. ใส่ลิงก์สินค้า</span>
             </button>
             <button type="button" class="side-nav-item active" data-page="studio">
-              <span class="side-nav-icon">🏠</span>
-              <span class="side-nav-label">สตูดิโอผลลัพธ์พร้อมใช้งาน</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+              </span>
+              <span class="side-nav-label">3. สตูดิโอสร้างสื่อ</span>
               <span class="menu-badge mint">หลัก</span>
             </button>
           </div>
 
-          <div class="sidebar-section-label">ฟังก์ชันแยกหน้า</div>
+          <div class="sidebar-section-label">ผลลัพธ์ในสตูดิโอ</div>
           <div class="sidebar-group">
             <button type="button" class="side-nav-item" data-page="slides">
-              <span class="side-nav-icon">🎬</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+              </span>
               <span class="side-nav-label">สไลด์คลิป 0–10 วิ</span>
               <span class="menu-badge blue">4</span>
             </button>
-            <button type="button" class="side-nav-item" data-page="imagen">
-              <span class="side-nav-icon">📸</span>
-              <span class="side-nav-label">พรอมภาพนิ่ง 3</span>
-              <span class="menu-badge">3</span>
-            </button>
-            <button type="button" class="side-nav-item" data-page="captions">
-              <span class="side-nav-icon">💬</span>
-              <span class="side-nav-label">แคปชั่น &amp; #</span>
-              <span class="menu-badge">3+</span>
-            </button>
-            <button type="button" class="side-nav-item" data-page="timeline">
-              <span class="side-nav-icon">⏱️</span>
-              <span class="side-nav-label">ดูไทม์ไลน์ทั้งหมด</span>
-              <span class="menu-badge">10s</span>
-            </button>
             <button type="button" class="side-nav-item" data-page="ugc-grid">
-              <span class="side-nav-icon">🖼️</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+              </span>
               <span class="side-nav-label">ภาพ UGC 4 ช่อง</span>
               <span class="menu-badge mint">1:1</span>
             </button>
-            <button type="button" class="side-nav-item" data-page="sheet">
-              <span class="side-nav-icon">📊</span>
-              <span class="side-nav-label">Google Sheet Log</span>
+            <button type="button" class="side-nav-item" data-page="imagen">
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              </span>
+              <span class="side-nav-label">ภาพนิ่ง Imagen</span>
+              <span class="menu-badge">3</span>
             </button>
-            <a class="side-nav-item" href="./pipeline/" title="เปิดแดชบอร์ด Affiliate Pipeline">
-              <span class="side-nav-icon">⚡</span>
-              <span class="side-nav-label">Pipeline</span>
-              <span class="menu-badge blue">Pro</span>
-            </a>
+            <button type="button" class="side-nav-item" data-page="captions">
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+              <span class="side-nav-label">แคปชั่น &amp; แฮชแท็ก</span>
+            </button>
+            <button type="button" class="side-nav-item" data-page="timeline">
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+              </span>
+              <span class="side-nav-label">ไทม์ไลน์ 10 วิ</span>
+            </button>
           </div>
 
-          <div class="sidebar-section-label">ฟังก์ชันเสริม &amp; ส่วนขยาย</div>
+          <div class="sidebar-section-label">เครื่องมือ &amp; เชื่อมต่อ</div>
           <div class="sidebar-group">
+            <button type="button" class="side-nav-item" data-page="sheet">
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+              </span>
+              <span class="side-nav-label">Google Sheet Log</span>
+            </button>
             <button type="button" class="side-nav-item" data-page="hooks">
-              <span class="side-nav-icon">🎣</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="m16.2 7.8 2.9-2.9"/><path d="M18 12h4"/><path d="m16.2 16.2 2.9 2.9"/><path d="M12 18v4"/><path d="m4.9 19.1 2.9-2.9"/><path d="M2 12h4"/><path d="m4.9 4.9 2.9 2.9"/></svg>
+              </span>
               <span class="side-nav-label">คลัง Hook ไวรัล</span>
             </button>
             <button type="button" class="side-nav-item" data-page="roi">
-              <span class="side-nav-icon">💰</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
               <span class="side-nav-label">คำนวณ ROI</span>
             </button>
+            <a class="side-nav-item" href="./pipeline/" title="เปิดแดชบอร์ด Affiliate Pipeline">
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              </span>
+              <span class="side-nav-label">Affiliate Pipeline</span>
+              <span class="menu-badge blue">Pro</span>
+            </a>
             <div id="customMenuSlots" class="custom-menu-slots vertical"></div>
             <button type="button" id="openAddonsHubBtn" class="side-nav-item side-nav-accent" data-page="custom">
-              <span class="side-nav-icon">✨</span>
-              <span class="side-nav-label">เพิ่มฟังก์ชันเสริม +</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+              </span>
+              <span class="side-nav-label">เพิ่มส่วนเสริม</span>
             </button>
-          </div>
-
-          <div class="sidebar-section-label">ระบบและการตั้งค่า</div>
-          <div class="sidebar-group">
             <button type="button" id="openSettingsPanelBtn" class="side-nav-item side-nav-settings" data-page="settings">
-              <span class="side-nav-icon">⚙️</span>
-              <span class="side-nav-label">ตั้งค่า &amp; เชื่อมต่อ</span>
+              <span class="side-nav-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              </span>
+              <span class="side-nav-label">ตั้งค่า &amp; เซิร์ฟเวอร์</span>
             </button>
           </div>
         </nav>
@@ -159,23 +168,25 @@
               <small id="sidebarStatusSub">ใส่ Gemini Key เพื่อใช้ AI จริง</small>
             </div>
           </div>
-          <a
-            class="api-help-link sidebar-key-link"
-            href="https://aistudio.google.com/apikey"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            รับ Gemini Key ฟรี ↗
-          </a>
-          <a
-            class="api-help-link sidebar-key-link"
-            href="https://github.com/Joyboy2680/ai-ad-studio-th/releases/latest"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="ดาวน์โหลดโปรแกรม Windows (.exe) แบบเปิดใช้งานแยกไม่ต้องเปิดเบราว์เซอร์"
-          >
-            💻 ดาวน์โหลดโปรแกรม (.exe) ↗
-          </a>
+          <div class="sidebar-footer-links">
+            <a
+              class="api-help-link sidebar-key-link"
+              href="https://aistudio.google.com/apikey"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              รับ Key ฟรี ↗
+            </a>
+            <a
+              class="api-help-link sidebar-key-link"
+              href="https://github.com/Joyboy2680/ai-ad-studio-th/releases/latest"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="ดาวน์โหลดโปรแกรม Windows (.exe)"
+            >
+              โปรแกรม .exe ↗
+            </a>
+          </div>
         </div>
       </aside>
 
@@ -252,7 +263,7 @@
                 title="วิธีใช้งานง่ายๆ ใน 3 ขั้นตอน"
                 aria-label="เปิดคู่มือวิธีใช้งาน"
               >
-                <span>❓</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
                 <span class="hide-on-xs">วิธีใช้</span>
               </button>
               <button
@@ -265,8 +276,8 @@
                 <span id="themeToggleIcon">☀️</span>
                 <span id="themeToggleText" class="hide-on-xs">สว่าง</span>
               </button>
-              <button type="button" id="topbarSettingsBtn" class="api-help-link" title="ตั้งค่าการเชื่อมต่อและ UI">
-                <span>⚙️</span>
+              <button type="button" id="topbarSettingsBtn" class="api-help-link" title="ตั้งค่าการเชื่อมต่อและเซิร์ฟเวอร์">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
                 <span class="hide-on-xs">ตั้งค่า</span>
               </button>
             </div>
@@ -275,78 +286,91 @@
 
         <!-- Main Studio Workspace -->
         <main class="studio-main">
-          <!-- Guided 2-Step Workflow Stepper -->
-          <div id="workflowStepper" class="workflow-stepper" role="navigation" aria-label="ขั้นตอนการทำงานหลัก">
-            <button type="button" class="workflow-step-btn" data-step-page="input">
+          <!-- Guided 3-Step Creative Flow Bar -->
+          <div id="workflowStepper" class="workflow-stepper" role="navigation" aria-label="ขั้นตอนการทำงานหลัก 3 ขั้น">
+            <button type="button" class="workflow-step-btn" data-step-page="trends">
               <span class="workflow-step-num">1</span>
               <span class="workflow-step-copy">
-                <strong>ใส่ลิงก์ &amp; ข้อมูลสินค้า</strong>
-                <small>วางลิงก์ดึงรูปสินค้าอัตโนมัติ • เลือกแนวคลิป 10 วิ</small>
+                <strong>เลือกสินค้าติดเทรนด์</strong>
+                <small>เรดาร์สินค้าขายดี 500+ ชิ้น</small>
               </span>
             </button>
-            <span class="workflow-step-arrow" aria-hidden="true">→</span>
-            <button type="button" class="workflow-step-btn active" data-step-page="studio">
+            <span class="workflow-step-arrow" aria-hidden="true">›</span>
+            <button type="button" class="workflow-step-btn" data-step-page="input">
               <span class="workflow-step-num">2</span>
               <span class="workflow-step-copy">
-                <strong>สตูดิโอผลลัพธ์พร้อมใช้</strong>
-                <small>สไลด์คลิป 10 วิ • ภาพนิ่ง • ภาพ UGC 4 ช่อง • แคปชั่น</small>
+                <strong>วางลิงก์ &amp; ข้อมูลสินค้า</strong>
+                <small>ดึงรูปจริงอัตโนมัติ • เลือกแนวคลิป</small>
+              </span>
+            </button>
+            <span class="workflow-step-arrow" aria-hidden="true">›</span>
+            <button type="button" class="workflow-step-btn active" data-step-page="studio">
+              <span class="workflow-step-num">3</span>
+              <span class="workflow-step-copy">
+                <strong>สตูดิโอสร้างสื่อ</strong>
+                <small>คลิป 10 วิ • ภาพ UGC • แคปชั่น</small>
               </span>
             </button>
           </div>
 
-          <!-- Redesigned Home Page: สตูดิโอผลลัพธ์พร้อมใช้งาน (Clean Overview & Launchpad Hub) -->
-          <section id="studioOverviewHub" class="studio-overview-hub" aria-label="สตูดิโอผลลัพธ์พร้อมใช้งาน">
-            <!-- Current Product Hero Summary -->
+          <!-- Redesigned Home Page: สตูดิโอสร้างสื่อ (Editorial Flow Hub) -->
+          <section id="studioOverviewHub" class="studio-overview-hub" aria-label="สตูดิโอสร้างสื่อ">
+            <!-- Current Campaign Hero Banner -->
             <div class="hub-hero-card">
               <div class="hub-hero-main">
                 <div class="hub-product-thumb" id="hubProductThumb" aria-hidden="true">
-                  <span class="hub-thumb-placeholder">✨</span>
+                  <span class="hub-thumb-placeholder">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  </span>
                 </div>
                 <div class="hub-hero-info">
                   <div class="hub-hero-eyebrow">
                     <span class="hub-ready-dot"></span>
-                    <span>พร้อมใช้งานแล้ว • เลือกเปิดแต่ละหมวดได้เลย</span>
+                    <span>แคมเปญปัจจุบันพร้อมผลิตสื่อ</span>
                   </div>
                   <h2 id="hubProductName" class="hub-product-name">AuraGlow Vit-C 15% Glass Skin Serum</h2>
                   <div id="hubProductMeta" class="hub-product-meta">
                     <span class="hub-meta-tag">Veo 3 (Audio+Video)</span>
                     <span class="hub-meta-tag">9:16 แนวตั้ง</span>
-                    <span class="hub-meta-tag mint">🔒 ล็อกตัวละคร ON</span>
+                    <span class="hub-meta-tag mint">ล็อกตัวละคร ON</span>
                   </div>
                 </div>
               </div>
 
               <div class="hub-hero-actions">
                 <button type="button" id="quickStartInputBtn" class="btn-quickstart-primary">
-                  ✨ ใส่ลิงก์ / แก้ข้อมูลสินค้า
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  <span>ใส่ลิงก์ / สร้างแคมเปญใหม่</span>
                 </button>
                 <div class="hub-hero-sub-actions">
                   <button type="button" id="hubCopyAllBtn" class="btn-secondary-sm">
-                    📋 คัดลอกทั้งหมด
+                    คัดลอกทั้งหมด
                   </button>
                   <button type="button" id="hubExportBriefBtn" class="btn-secondary-sm" title="พิมพ์หรือบันทึกสตอรี่บอร์ด 1 หน้าเป็น PDF">
-                    🖨️ บรีฟ PDF
+                    บรีฟ PDF
                   </button>
                   <button type="button" id="hubSaveSheetBtn" class="btn-sheet-sm">
-                    📊 Google Sheet
+                    Google Sheet
                   </button>
                   <button type="button" id="simpleModeBtn" class="btn-simple-mode" title="ซ่อนปุ่มเทคนิค เหลือเฉพาะปุ่มหลักสำหรับมือใหม่">
-                    <span id="simpleModeIcon">🌱</span>
+                    <span id="simpleModeIcon">✦</span>
                     <span id="simpleModeLabel">โหมดใช้ง่าย: ปิด</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            <!-- 4 Dedicated Result Module Cards -->
+            <!-- 4 Clean Editorial Studio Module Cards -->
             <div class="hub-modules-grid">
               <!-- Card 1: สไลด์คลิป 0-10 วิ -->
               <article class="hub-module-card accent-blue">
                 <div class="hub-module-head">
-                  <div class="hub-module-icon blue">🎬</div>
+                  <div class="hub-module-icon blue">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+                  </div>
                   <div class="hub-module-titles">
                     <h3>สไลด์คลิป 0–10 วิ</h3>
-                    <span class="hub-module-badge">4 ช็อต + บทพูดไทย + Gemini วิดีโอ</span>
+                    <span class="hub-module-badge">4 ช็อต • บทพูดไทย • วิดีโอ Gemini</span>
                   </div>
                 </div>
                 <p id="hubSlidesPreview" class="hub-module-preview">
@@ -354,7 +378,8 @@
                 </p>
                 <div class="hub-module-foot">
                   <button type="button" class="hub-open-btn primary" data-hub-page="slides">
-                    เปิดสไลด์คลิป 0–10 วิ →
+                    <span>เปิดสไลด์คลิป 0–10 วิ</span>
+                    <span class="hub-arrow">→</span>
                   </button>
                 </div>
               </article>
@@ -362,10 +387,12 @@
               <!-- Card 2: ภาพสินค้า UGC 4 ช่อง -->
               <article class="hub-module-card accent-mint">
                 <div class="hub-module-head">
-                  <div class="hub-module-icon mint">🖼️</div>
+                  <div class="hub-module-icon mint">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+                  </div>
                   <div class="hub-module-titles">
                     <h3>ภาพ UGC 4 ช่อง (1:1)</h3>
-                    <span class="hub-module-badge">สร้างรูปด้วย Gemini + ส่งเข้า Drive</span>
+                    <span class="hub-module-badge">สร้างรูปด้วย Gemini • ส่งเข้า Drive</span>
                   </div>
                 </div>
                 <p id="hubUgcPreview" class="hub-module-preview">
@@ -373,7 +400,8 @@
                 </p>
                 <div class="hub-module-foot">
                   <button type="button" class="hub-open-btn" data-hub-page="ugc-grid">
-                    เปิดหน้าภาพ UGC 4 ช่อง →
+                    <span>เปิดหน้าภาพ UGC 4 ช่อง</span>
+                    <span class="hub-arrow">→</span>
                   </button>
                 </div>
               </article>
@@ -381,7 +409,9 @@
               <!-- Card 3: ภาพนิ่ง Imagen -->
               <article class="hub-module-card accent-amber">
                 <div class="hub-module-head">
-                  <div class="hub-module-icon amber">📸</div>
+                  <div class="hub-module-icon amber">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                  </div>
                   <div class="hub-module-titles">
                     <h3>ภาพนิ่งโฆษณา Imagen</h3>
                     <span class="hub-module-badge">3 ช็อตคมชัดระดับสตูดิโอ</span>
@@ -392,7 +422,8 @@
                 </p>
                 <div class="hub-module-foot">
                   <button type="button" class="hub-open-btn" data-hub-page="imagen">
-                    เปิดหน้าภาพนิ่ง Imagen →
+                    <span>เปิดหน้าภาพนิ่ง Imagen</span>
+                    <span class="hub-arrow">→</span>
                   </button>
                 </div>
               </article>
@@ -400,7 +431,9 @@
               <!-- Card 4: แคปชั่น & แฮชแท็ก -->
               <article class="hub-module-card accent-rose">
                 <div class="hub-module-head">
-                  <div class="hub-module-icon rose">💬</div>
+                  <div class="hub-module-icon rose">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </div>
                   <div class="hub-module-titles">
                     <h3>แคปชั่น &amp; แฮชแท็ก</h3>
                     <span class="hub-module-badge">พร้อมโพสต์ TikTok / Reels / FB</span>
@@ -411,7 +444,8 @@
                 </p>
                 <div class="hub-module-foot">
                   <button type="button" class="hub-open-btn" data-hub-page="captions">
-                    เปิดหน้าแคปชั่น &amp; # →
+                    <span>เปิดหน้าแคปชั่น &amp; แฮชแท็ก</span>
+                    <span class="hub-arrow">→</span>
                   </button>
                 </div>
               </article>
@@ -421,13 +455,13 @@
             <div id="hubHistorySection" class="hub-history-card">
               <div class="hub-history-head">
                 <div>
-                  <h3>🗂️ ประวัติงานล่าสุดในเครื่อง (เปิดกลับมาแก้ต่อได้ทันที)</h3>
-                  <small>บันทึกอัตโนมัติทุกครั้งที่กดสร้างพรอมต์ สูงสุด 20 รายการ</small>
+                  <h3>ประวัติงานล่าสุดในเครื่อง</h3>
+                  <small>บันทึกอัตโนมัติทุกครั้งที่กดสร้างพรอมต์ เปิดกลับมาแก้ต่อได้ทันที (สูงสุด 20 รายการ)</small>
                 </div>
                 <span id="hubHistoryCount" class="menu-badge">0 รายการ</span>
               </div>
               <div id="hubHistoryList" class="hub-history-list">
-                <div class="hub-history-empty">ยังไม่มีประวัติงาน — ลองกด “✨ ใส่ลิงก์ / แก้ข้อมูลสินค้า” แล้วสร้างงานแรกได้เลย</div>
+                <div class="hub-history-empty">ยังไม่มีประวัติงาน — กดปุ่ม “ใส่ลิงก์ / สร้างแคมเปญใหม่” ด้านบนเพื่อเริ่มงานแรกได้เลย</div>
               </div>
             </div>
 
@@ -1644,23 +1678,33 @@
     <!-- Native-Style Mobile Bottom Navigation Bar (<= 900px) -->
     <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="แถบเมนูลัดมือถือ">
       <button type="button" class="mob-nav-btn" data-mobile-page="trends">
-        <span class="mob-nav-icon">🔥</span>
+        <span class="mob-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        </span>
         <span class="mob-nav-label">เทรนด์</span>
       </button>
       <button type="button" class="mob-nav-btn" data-mobile-page="input">
-        <span class="mob-nav-icon">✨</span>
-        <span class="mob-nav-label">กรอกลิงก์</span>
+        <span class="mob-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
+        <span class="mob-nav-label">ใส่ลิงก์</span>
       </button>
       <button type="button" class="mob-nav-btn active" data-mobile-page="studio">
-        <span class="mob-nav-icon">🏠</span>
+        <span class="mob-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
+        </span>
         <span class="mob-nav-label">สตูดิโอ</span>
       </button>
       <button type="button" class="mob-nav-btn" data-mobile-page="slides">
-        <span class="mob-nav-icon">🎬</span>
+        <span class="mob-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="5" rx="2"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+        </span>
         <span class="mob-nav-label">คลิป 10 วิ</span>
       </button>
       <button type="button" id="mobileBottomMenuBtn" class="mob-nav-btn" aria-label="เปิดเมนูทั้งหมด">
-        <span class="mob-nav-icon">☰</span>
+        <span class="mob-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </span>
         <span class="mob-nav-label">เมนู</span>
       </button>
     </nav>
