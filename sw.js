@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-ad-studio-th-v2';
+const CACHE_NAME = 'ai-ad-studio-th-v3-flow';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const CORE_ASSETS = [
   './manifest.webmanifest',
   './js/app.js',
   './js/addons.js',
+  './js/desktop-bridge.js',
   './js/gemini.js',
   './js/presets.js',
   './js/drive.js',
