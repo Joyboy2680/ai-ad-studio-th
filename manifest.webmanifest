@@ -1,18 +1,55 @@
 {
-  "name": "AI Ad Studio TH (Google Flow Edition)",
-  "short_name": "AI Ad Studio TH",
-  "description": "สตูดิโอสร้างพรอมภาพนิ่ง Imagen และคลิปขายของ 10 วิ สำหรับ Google Flow (Veo 3 / Veo 2 / Scenebuilder)",
-  "start_url": "./",
+  "id": "./",
+  "name": "AI Ad Studio TH — Flow Studio",
+  "short_name": "AI Ad Studio",
+  "description": "แอปสตูดิโอสร้างคลิปขายของ 10 วิ, ภาพ UGC 4 ช่อง และพรอมต์ Imagen พร้อมเรดาร์สินค้าติดเทรนด์",
+  "start_url": "./?source=pwa",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b0e16",
-  "theme_color": "#0b0e16",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#0b0d11",
+  "theme_color": "#f7f7f5",
   "lang": "th",
+  "categories": ["productivity", "business", "photo"],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230b0e16'/%3E%3Cpath d='M144 144h224v64H208v64h128v64H208v80h-64V144z' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='512' y2='512' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%234285F4'/%3E%3Cstop offset='.34' stop-color='%23EA4335'/%3E%3Cstop offset='.67' stop-color='%23FBBC05'/%3E%3Cstop offset='1' stop-color='%2334A853'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E",
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "สินค้าติดเทรนด์",
+      "short_name": "เทรนด์",
+      "url": "./#trends",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "ใส่ลิงก์สินค้า",
+      "short_name": "ใส่ลิงก์",
+      "url": "./#input",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "สไลด์คลิป 0–10 วิ",
+      "short_name": "คลิป 10 วิ",
+      "url": "./#slides",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

@@ -2,7 +2,7 @@
 <html lang="th">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>AI Ad Studio TH (Google Flow Edition) — สร้างพรอม Imagen & คลิปขายของ 10 วิ</title>
     <meta
       name="description"
@@ -14,15 +14,16 @@
       content="สตูดิโอสร้างพรอมภาพนิ่ง Imagen และคลิปขายของ 10 วิ สำหรับ Google Flow (Veo 3 / Veo 2 / Scenebuilder)"
     />
     <meta property="og:type" content="website" />
-    <meta name="theme-color" content="#0b0e16" />
+    <meta name="theme-color" content="#f7f7f5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="AI Ad Studio" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
     <link rel="manifest" href="./manifest.webmanifest" />
 
-    <!-- Inline Google 4-Color Studio Favicon -->
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M18 18h28v8H26v8h16v8H26v10h-8V18z' fill='url(%23g)'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='64' y2='64' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%234285F4'/%3E%3Cstop offset='.34' stop-color='%23EA4335'/%3E%3Cstop offset='.67' stop-color='%23FBBC05'/%3E%3Cstop offset='1' stop-color='%2334A853'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E"
-    />
+    <!-- Studio PNG & SVG Favicon -->
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
 
     <!-- Google Fonts: IBM Plex Sans Thai + Plus Jakarta Sans + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,6 +35,7 @@
 
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./minimal-theme.css" />
+    <link rel="stylesheet" href="./mobile-app.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -179,14 +181,23 @@
             </a>
             <a
               class="api-help-link sidebar-key-link"
-              href="https://github.com/Joyboy2680/ai-ad-studio-th/releases/latest"
+              href="https://github.com/Joyboy2680/ai-ad-studio-th/releases/download/desktop-latest/AI-Ad-Studio-TH-Portable.exe"
               target="_blank"
               rel="noopener noreferrer"
               title="ดาวน์โหลดโปรแกรม Windows (.exe)"
             >
-              โปรแกรม .exe ↗
+              Windows .exe ↗
             </a>
           </div>
+          <button
+            type="button"
+            id="openMobileAppModalBtn"
+            class="api-help-link sidebar-key-link"
+            style="width: 100%;"
+            title="ติดตั้งแอปมือถือ Android (.APK) และ iOS"
+          >
+            ติดตั้งแอปมือถือ (Android / iOS)
+          </button>
         </div>
       </aside>
 
@@ -1761,11 +1772,65 @@
       </div>
     </div>
 
+    <!-- Floating Native Mobile App Install Banner (Auto-hides when installed) -->
+    <div id="mobileInstallBanner" class="mobile-install-banner hidden" role="region" aria-label="ติดตั้งแอปมือถือ">
+      <div class="mobile-install-left">
+        <img src="./icons/icon-192.png" alt="AI Ad Studio" class="mobile-install-icon" />
+        <div class="mobile-install-copy">
+          <strong>ติดตั้งแอป AI Ad Studio</strong>
+          <small id="mobileInstallSub">ใช้งานเต็มจอเร็วเหมือนแอปจริงบนมือถือ</small>
+        </div>
+      </div>
+      <div class="mobile-install-actions">
+        <button type="button" id="mobileInstallCta" class="mobile-install-cta">ติดตั้งเลย</button>
+        <button type="button" id="mobileInstallClose" class="mobile-install-close" aria-label="ปิดแถบแนะนำ">✕</button>
+      </div>
+    </div>
+
+    <!-- Mobile App Install & Android APK Bottom Sheet Modal -->
+    <div id="mobileAppModal" class="mobile-app-modal hidden" role="dialog" aria-modal="true" aria-labelledby="mobileAppModalTitle">
+      <div class="mobile-app-backdrop" id="mobileAppBackdrop"></div>
+      <div class="mobile-app-sheet">
+        <div class="mobile-app-sheet-head">
+          <div class="mobile-app-sheet-brand">
+            <img src="./icons/icon-192.png" alt="AI Ad Studio Icon" />
+            <div>
+              <h3 id="mobileAppModalTitle">แอปมือถือ AI Ad Studio TH</h3>
+              <small>ใช้งานเต็มจอ ไม่มีแถบเบราว์เซอร์ • รองรับ Android &amp; iOS</small>
+            </div>
+          </div>
+          <button type="button" id="mobileAppCloseBtn" class="mobile-install-close" aria-label="ปิดหน้าต่าง">✕</button>
+        </div>
+
+        <div class="mobile-app-option">
+          <strong>1. แอป Android ตัวเต็ม (ไฟล์ .APK)</strong>
+          <p>ดาวน์โหลดไฟล์ <b>AI-Ad-Studio-TH-Android.apk</b> ติดตั้งลงเครื่อง Android ได้โดยตรงทันที มีไอคอนบนหน้าจอและเปิดใช้งานเต็มจอแบบ Native</p>
+          <a
+            href="https://github.com/Joyboy2680/ai-ad-studio-th/releases/download/mobile-latest/AI-Ad-Studio-TH-Android.apk"
+            class="mobile-app-btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ดาวน์โหลด Android (.APK) ↗
+          </a>
+        </div>
+
+        <div class="mobile-app-option" id="modalIosGuideBox">
+          <strong>2. ติดตั้งลงหน้าจอโฮม (iPhone / iPad / Android)</strong>
+          <p><b>iPhone (Safari):</b> แตะปุ่ม <b>แชร์ (⎋)</b> ด้านล่าง → เลือก <b>“เพิ่มไปยังหน้าจอโฮม”</b><br /><b>Android (Chrome):</b> กดปุ่มด้านล่างเพื่อติดตั้งลงหน้าจอทันที</p>
+          <button type="button" id="modalInstallPwaBtn" class="mobile-app-btn-secondary">
+            ติดตั้งแอปลงหน้าจอโฮมตอนนี้
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
     <script type="module" src="./js/app.js"></script>
+    <script src="./js/mobile-app.js" defer></script>
     <script>
-      if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
         });

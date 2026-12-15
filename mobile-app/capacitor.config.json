@@ -1,0 +1,12 @@
+{
+  "appId": "com.joyboy2680.aiadstudioth",
+  "appName": "AI Ad Studio TH",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0b0d11"
+  }
+}

@@ -1,0 +1,78 @@
+name: Build Native Android App (.apk)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'styles.css'
+      - 'minimal-theme.css'
+      - 'mobile-app.css'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icons/**'
+      - 'js/**'
+      - 'mobile-app/**'
+      - '.github/workflows/build-android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Prepare Web Bundle & Install Capacitor
+        working-directory: mobile-app
+        run: |
+          node prepare-web.mjs
+          npm install --no-audit --no-fund
+
+      - name: Generate Android Native Project & Launcher Icons
+        working-directory: mobile-app
+        run: |
+          npx cap add android
+          for dir in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "android/app/src/main/res/$dir"
+            cp ../icons/icon-512.png "android/app/src/main/res/$dir/ic_launcher.png"
+            cp ../icons/icon-512.png "android/app/src/main/res/$dir/ic_launcher_round.png"
+            cp ../icons/icon-512-maskable.png "android/app/src/main/res/$dir/ic_launcher_foreground.png"
+          done
+          npx cap sync android
+
+      - name: Build Installable Android APK
+        working-directory: mobile-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../AI-Ad-Studio-TH-Android.apk
+
+      - name: Publish Android APK to GitHub Release (mobile-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: mobile-latest
+          name: AI Ad Studio TH — Native Android App (.apk)
+          body: |
+            ## แอปมือถือ AI Ad Studio TH (Flow Studio v3.0) สำหรับ Android
+            - ดาวน์โหลดไฟล์ **`AI-Ad-Studio-TH-Android.apk`** ลงมือถือ Android แล้วแตะติดตั้งได้ทันที
+            - เปิดใช้งานเต็มจอ ไม่มีแถบเบราว์เซอร์ มีไอคอนแอปบนหน้าจอ พร้อม Haptic Feedback และรองรับทั้ง Light Mode & Obsidian Dark Mode
+            - สำหรับ iPhone / iPad สามารถเปิดเว็บ https://joyboy2680.github.io/ai-ad-studio-th/ ใน Safari แล้วแตะ **แชร์ → เพิ่มไปยังหน้าจอโฮม** ได้เลย
+          files: mobile-app/AI-Ad-Studio-TH-Android.apk
+          make_latest: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

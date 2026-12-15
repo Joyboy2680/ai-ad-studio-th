@@ -1,13 +1,18 @@
-const CACHE_NAME = 'ai-ad-studio-th-v3-flow';
+const CACHE_NAME = 'ai-ad-studio-th-v4-mobile';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './minimal-theme.css',
+  './mobile-app.css',
   './manifest.webmanifest',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/apple-touch-icon.png',
   './js/app.js',
   './js/addons.js',
   './js/desktop-bridge.js',
+  './js/mobile-app.js',
   './js/gemini.js',
   './js/presets.js',
   './js/drive.js',
@@ -35,7 +40,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith('/api/')) return;
   event.respondWith(
     fetch(event.request)
       .then((res) => {

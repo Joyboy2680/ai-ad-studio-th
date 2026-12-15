@@ -1,0 +1,17 @@
+{
+  "name": "ai-ad-studio-th-mobile",
+  "version": "3.0.0",
+  "description": "AI Ad Studio TH — Native Android App (Capacitor)",
+  "private": true,
+  "scripts": {
+    "prepare:web": "node prepare-web.mjs",
+    "sync:android": "node prepare-web.mjs && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
