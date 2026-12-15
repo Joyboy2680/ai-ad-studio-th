@@ -326,6 +326,25 @@
 
           <!-- Redesigned Home Page: สตูดิโอสร้างสื่อ (Editorial Flow Hub) -->
           <section id="studioOverviewHub" class="studio-overview-hub" aria-label="สตูดิโอสร้างสื่อ">
+            <!-- Mobile-Only Native App Quick Start Banner (CapCut/Canva Style) -->
+            <div id="mobileQuickLauncher" class="mobile-quick-launcher" aria-label="เริ่มต้นสร้างคอนเทนต์อย่างรวดเร็ว">
+              <div class="mql-head">
+                <span class="mql-badge">AI Ad Studio</span>
+                <h2>เริ่มสร้างคลิปขายดีใน 10 วิ</h2>
+                <p>วางลิงก์สินค้า Shopee / TikTok หรือเลือกจากสินค้ากำลังมาแรง</p>
+              </div>
+              <div class="mql-actions">
+                <button type="button" class="mql-btn-primary" data-mobile-jump="input">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                  <span>วางลิงก์สินค้าเลย</span>
+                </button>
+                <button type="button" class="mql-btn-secondary" data-mobile-jump="trends">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                  <span>สินค้าติดเทรนด์</span>
+                </button>
+              </div>
+            </div>
+
             <!-- Current Campaign Hero Banner -->
             <div class="hub-hero-card">
               <div class="hub-hero-main">
@@ -1688,23 +1707,23 @@
 
     <!-- Native-Style Mobile Bottom Navigation Bar (<= 900px) -->
     <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="แถบเมนูลัดมือถือ">
+      <button type="button" class="mob-nav-btn active" data-mobile-page="studio">
+        <span class="mob-nav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </span>
+        <span class="mob-nav-label">หน้าหลัก</span>
+      </button>
       <button type="button" class="mob-nav-btn" data-mobile-page="trends">
         <span class="mob-nav-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
         </span>
         <span class="mob-nav-label">เทรนด์</span>
       </button>
-      <button type="button" class="mob-nav-btn" data-mobile-page="input">
-        <span class="mob-nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      <button type="button" class="mob-nav-btn mob-nav-create" data-mobile-page="input" aria-label="สร้างแคมเปญใหม่">
+        <span class="mob-nav-create-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
         </span>
-        <span class="mob-nav-label">ใส่ลิงก์</span>
-      </button>
-      <button type="button" class="mob-nav-btn active" data-mobile-page="studio">
-        <span class="mob-nav-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/></svg>
-        </span>
-        <span class="mob-nav-label">สตูดิโอ</span>
+        <span class="mob-nav-label">สร้างใหม่</span>
       </button>
       <button type="button" class="mob-nav-btn" data-mobile-page="slides">
         <span class="mob-nav-icon">

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ai-ad-studio-th-v4-mobile';
+const CACHE_NAME = 'ai-ad-studio-th-v5-mobile-home';
 const CORE_ASSETS = [
   './',
   './index.html',

@@ -49,8 +49,30 @@
   const themeObserver = new MutationObserver(syncThemeColorMeta);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
-  // Haptic feedback on bottom nav & workflow step taps
+  // Haptic feedback + Mobile Quick Launcher & whole-tile tap delegation
   document.addEventListener('click', (e) => {
+    const jumpBtn = e.target.closest?.('[data-mobile-jump]');
+    if (jumpBtn) {
+      triggerHaptic(12);
+      const targetPage = jumpBtn.getAttribute('data-mobile-jump');
+      const navTarget =
+        document.querySelector(`.side-nav-item[data-page="${targetPage}"]`) ||
+        document.querySelector(`[data-mobile-page="${targetPage}"]`);
+      navTarget?.click();
+      return;
+    }
+
+    // On mobile 2x2 tiles, tapping anywhere on the card opens its studio tool
+    const moduleCard = e.target.closest?.('.hub-module-card');
+    if (moduleCard && !e.target.closest?.('button')) {
+      const innerBtn = moduleCard.querySelector('[data-hub-page]');
+      if (innerBtn) {
+        triggerHaptic(10);
+        innerBtn.click();
+        return;
+      }
+    }
+
     const target = e.target.closest?.('.mob-nav-btn, .workflow-step-btn, .btn-quickstart-primary, .hub-open-btn');
     if (target) triggerHaptic(10);
   });
