@@ -55,11 +55,30 @@ jobs:
           done
           npx cap sync android
 
+      - name: Setup Gradle Cache & Google Maven Mirror
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Configure Google Maven Central Mirror (Avoid 429)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat <<'EOF' > ~/.gradle/init.d/maven-mirror.gradle
+          allprojects {
+            buildscript {
+              repositories {
+                maven { url "https://maven-central.storage-download.googleapis.com/maven2" }
+              }
+            }
+            repositories {
+              maven { url "https://maven-central.storage-download.googleapis.com/maven2" }
+            }
+          }
+          EOF
+
       - name: Build Installable Android APK
         working-directory: mobile-app/android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --max-workers=2
           cp app/build/outputs/apk/debug/app-debug.apk ../AI-Ad-Studio-TH-Android.apk
 
       - name: Publish Android APK to GitHub Release (mobile-latest)
